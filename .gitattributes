@@ -1,0 +1,7 @@
+* text=auto
+Makefile text eol=lf
+*.sh text eol=lf
+# Vendored: byte for byte as upstream
+third_party/at3_standalone/** -text
+third_party/vitagl_shaders/** -text
+third_party/** linguist-vendored

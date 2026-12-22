@@ -1,0 +1,4 @@
+Source: https://github.com/hrydgard/ppsspp/tree/master/ext/at3_standalone
+Commit: e125f0007aa663a98cbe64de060fff2869d41044 (2026-12-01)
+ATRAC3/ATRAC3plus decoders extracted from FFmpeg. License: LGPL-2.1-or-later
+(see the file headers). Unmodified copy; used by runtime/media.c for sceAtrac.

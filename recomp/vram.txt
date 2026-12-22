@@ -1,0 +1,7 @@
+# Guest functions that read or write the pictures in VRAM (below 0x041A0000): recomp.py
+# keeps checked memory accesses in them, because mem_slow tracks what the game does there.
+# Found by the PC build, which logs "FASTMEM: f_XXXXXXXX vram" for a function missing here.
+08816830   # memset (the original, where the native hook leaves it to it)
+08816450   # memcpy (the same)
+08861628   # field depth map (the same)
+08924C1C   # reads the depth buffer at 0x04110000

@@ -1,0 +1,68 @@
+# Nothing taken or derived from the game may be committed.
+
+# Game files (you supply them), and packs built from art
+/data/
+# C generated from the game's executable: python recomp/recomp.py data/BOOT.BIN gen
+/gen/
+# Build outputs contain the recompiled game
+/build/
+/save/
+
+# Art: everything stays out except the lists that say which picture replaces which
+/portraits/*
+!/portraits/dialogue_2x_sharp_sources.csv
+!/portraits/menu_2x_sharp_sources.csv
+!/portraits/title_2x_sharp_sources.csv
+!/portraits/items_2x_sharp_sources.csv
+!/portraits/title_text_2x_sources.csv
+
+# LiveArea art comes from the game's own pictures; only the layout file is ours
+/assets/*
+!/assets/sce_sys/
+/assets/sce_sys/*
+!/assets/sce_sys/livearea/
+/assets/sce_sys/livearea/*
+!/assets/sce_sys/livearea/contents/
+/assets/sce_sys/livearea/contents/*
+!/assets/sce_sys/livearea/contents/template.xml
+
+# Safety net: the same kinds of file anywhere else
+*.[iI][sS][oO]
+*.[cC][sS][oO]
+*.[bB][iI][nN]
+*.[pP][mM][fF]
+*.[sS][fF][oO]
+*.[pP][bB][pP]
+*.[aA][tT]3
+*.[pP][nN][gG]
+*.psarc
+*.apac
+*.tex
+*.vpk
+*.velf
+*.elf
+*.self
+*.exe
+*.o
+*.sav
+*.patch
+log.txt
+log_prev.txt
+env.txt
+
+# Private working notes
+AGENTS.md
+CLAUDE.md
+/notes/
+/.claude/
+.env
+
+# Python, editors, systems
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

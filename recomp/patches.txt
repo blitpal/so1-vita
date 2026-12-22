@@ -1,0 +1,14 @@
+# Instruction patches applied to BOOT.BIN before recompiling: address new-word  # why
+# 60 fps: the world map and battles pass a frame interval of 2 vblanks to the frame
+# limiter f_089669B4; these make it 1 (measure only, no wait). runtime/hooks.c then caps
+# those loops at one vblank per frame. Both loops measure the vblanks that really passed
+# (world map: frame step 0x08A2B17C; battle: 0x08A27AD8), so game speed stays the same.
+# The L/R camera turn is the exception; runtime/hooks.c makes it frame-rate independent.
+08930498 24030001   # li v1,2 -> li v1,1: world map interval (0x08A2B555)
+08933A1C 24030001   # li v1,2 -> li v1,1: world map interval, second path
+08933A2C 24030001   # li v1,2 -> li v1,1: world map interval, second path
+0888CFD8 24040001   # li a0,2 -> li a0,1: battle loop limiter call
+# Battles: the fall of fighters above the ground (f_0889BBF8: dropping in at the start, for one)
+# gains (step / 2) << 12 of speed a frame. In whole numbers that is 0 at a step of 1: no gravity.
+# step << 11 is the same at the PSP's step of 2, and half of it at 1.
+0889BCCC 00031AC0   # sll v1,v0,12 -> sll v1,v1,11

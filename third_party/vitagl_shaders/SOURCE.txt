@@ -1,0 +1,4 @@
+Precompiled GXM shaders (and their Cg sources in cg/) from vitaGL by Rinnegatamante,
+https://github.com/Rinnegatamante/vitaGL at commit a6e58640e210610b8d8bba6d63ec5665653121b4
+(source/shaders/*.h and shaders/*.cg), unmodified. Licence: LGPL-3.0 (COPYING.LESSER, COPYING).
+Used by runtime/rb_gxm.c: texture2d_rgba_v / texture2d_rgba_f.

@@ -1,0 +1,135 @@
+# Building and installing
+
+Built on Windows 11. The Makefile calls the `.exe` tools of MSYS2 and VitaSDK; Linux and macOS have not been tried.
+
+## 1. Tools
+
+- [MSYS2](https://www.msys2.org/), with these packages (GCC is for the PC build):
+  `pacman -S make mingw-w64-x86_64-gcc mingw-w64-x86_64-python-pillow`
+- [VitaSDK](https://vitasdk.org/) in `/opt/vitasdk` inside MSYS2. For another place, set `VITASDK` or use `make vita VITASDK=<path>`
+- Python 3 as `python`, with Pillow, comes with the last package above. Only the picture scripts need Pillow, so another
+  Python that has it will do for those.
+
+For a compiler elsewhere: `make pc PC_CC=<gcc> PC_CXX=<g++>`.
+
+Run the commands below in the **MSYS2 MINGW64** shell, from the project folder. In other shells the compilers may stop
+with `Cannot create temporary file` or with no message at all: they need `TMP` and the mingw64 tools
+on the `PATH`.
+
+## 2. Files from your own disc
+
+From your copy of the USA version (ULUS10374):
+
+| On the disc | Put it in |
+| --- | --- |
+| `PSP_GAME/SYSDIR/BOOT.BIN` | `data/BOOT.BIN` |
+| `PSP_GAME/USRDIR/so1pack.bin` | `data/so1pack.bin` |
+| `PSP_GAME/USRDIR/movie/` | `data/movie/` |
+| `PSP_GAME/ICON0.PNG`, `PSP_GAME/PIC1.PNG` | `assets/psp/` |
+
+`BOOT.BIN` must be the decrypted executable: 2,223,700 bytes, starting with `7F 45 4C 46` (ELF). `EBOOT.BIN` is the
+encrypted one and does not work. Check it with `sha256sum data/BOOT.BIN`:
+
+```
+db28d7fc418155a083e4166965afd93b7bd4d99ce67948587c773323f0e79979
+```
+
+Optional, for the logo on the icon and Start button: `ICON0.PNG` from one of your PSP save folders, as
+`assets/psp/SAVEICON.PNG`. Without it the disc's icon is used.
+
+## 3. Generate
+
+```sh
+python recomp/recomp.py data/BOOT.BIN gen
+python tools/make_art.py
+```
+
+The first writes the C code to `gen/`, which takes about a minute. Run it again after any change in `recomp/`.
+
+## 4. Build
+
+| Command | Result |
+| --- | --- |
+| `make vita` | `build/vita/so1.vpk` |
+| `make vita VITA_SOFT=1` | the same with the software renderer: slow, for comparing pictures. Delete `build/vita` when switching |
+| `make vitaprof` | `build/vitaprof/so1.vpk`: also logs the busiest game functions every 10 s |
+| `make pc` | `build/pc/so1.exe`: development build with memory checks, no window |
+
+A full build takes several minutes or more; `-j4` helps. Messages that there is no `portraits.bin` or `uiart.bin` are
+normal: the game then shows its own pictures.
+
+## 5. Install on a Vita
+
+1. Copy `BOOT.BIN`, `so1pack.bin` and `movie/` to `ux0:data/so1/`.
+2. Copy `so1.vpk` to the Vita and install it, for example with VitaShell. The title ID is `SOFD00001`.
+
+To update, install the new vpk over the old one. **Don't uninstall first: the system deletes the saves with the
+game.** They are in `ux0:user/00/savedata/SOFD00001`.
+
+In Vita3K, install the vpk and put the same files in its `ux0/data/so1/`.
+
+## Larger pictures (optional)
+
+The port can replace the game's pictures with ones of twice the size. They are the game's art, so none are included.
+If you make your own from your copy, keep them to yourself.
+
+- **Portraits, menu pictures, items, title:** `portraits/<set>_sources.csv` lists, for each picture, the file name
+  under `portraits/`, the MD5 of the original (palette and pixels) and its size (256x256 if not given). Each PNG must be
+  exactly twice that size. `SO1_TEXDUMP=<dir>` on PC writes the textures the game draws. To use only some sets:
+  `make vita PORTRAITS=items_2x_sharp`. A set needs every picture in its list.
+- **Title words:** `python tools/make_title_text.py` draws them (needs `data/so1pack.bin` and Windows' Yu Gothic
+  fonts). To use only these: `make vita PORTRAITS=title_text_2x`.
+- **Interface art:** `tools/make_ui_art.py` describes the files it expects in `portraits/ui_2x/`.
+
+Delete `data/portraits.bin` after changing a set.
+
+## Settings and testing
+
+There are no unit tests: run the game with scripted input and read `log.txt`.
+
+```sh
+build/pc/so1.exe data save SO1_NOMOVIE=1 SO1_DUMP=60
+```
+
+The arguments are the data folder, the save folder (log and frame dumps go there too) and any settings. On the Vita, put
+settings in `ux0:data/so1/save/env.txt`, one `KEY=VALUE` a line; the log is in the same folder.
+
+**Driving a test run**
+
+| Setting | Effect |
+| --- | --- |
+| `SO1_INPUT="vblank:BUTTON[+BUTTON]:length,..."` | scripted buttons: UP DOWN LEFT RIGHT CROSS CIRCLE SQUARE TRIANGLE L R START SELECT. CROSS skips cutscenes |
+| `SO1_LIVE=<file>` | takes scripts of the same form from this file while running, with times counted from then, and removes the file. `n:DUMP` writes the game's memory; `n:SHOT` saves the picture (`vitaprof` build only) |
+| `SO1_NOMOVIE=1` | skips movies |
+| `SO1_AUTOLOAD=1` | Vita: loads the first save without the dialog |
+| `SO1_SLOT=N` | PC: the save slot to use. Otherwise it saves to the first empty slot and loads the newest save |
+
+**Pictures and files**
+
+| Setting | Effect |
+| --- | --- |
+| `SO1_DUMP=n` | PC: writes every n-th frame |
+| `SO1_SCALE=n` | PC: size of the picture, 1 to 4 times the PSP's |
+| `SO1_PORTRAITS=0` | the game's own pictures and interface art even if larger ones are there |
+| `SO1_TEXDUMP=<dir>` | PC: writes every texture the game draws, once each, as raw `.tex` files (layout in `runtime/gpu.c`) |
+| `SO1_FILES=1` | PC: logs reads from the game's archive |
+
+**Comparisons and self-tests**
+
+| Setting | Effect |
+| --- | --- |
+| `SO1_30FPS=1` | runs at the PSP's own pace, to compare the game's speed with |
+| `SO1_HOOKTEST=1` | compares native replacements with the recompiled originals |
+| `SO1_SDTEST=1` | tests saving and loading |
+| `SO1_SDFAIL=1` or `2` | pretends that the save folder can't be reached, or that writing fails |
+| `SO1_EARLYCHECK=1` | checks display lists that were started early |
+| `SO1_PORTRAITTEST=ms` or `-1` | PC: larger pictures arrive that late, or fail to load |
+
+More are explained in the code: `grep -rn 'getenv("SO1_' runtime`.
+
+## Problems
+
+- **`vita-elf-create` crashes:** `tools/vita_gap.py` works around a crash seen with the August 2026 VitaSDK. The
+  Makefile runs it.
+- **`FASTMEM: f_XXXXXXXX` in the PC log:** that function touches video memory. Add it to `recomp/vram.txt` and generate
+  again.

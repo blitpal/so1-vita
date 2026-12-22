@@ -1,0 +1,7 @@
+file,md5_palette_and_pixels_of_original,original_width,original_height,archive_file,palette_format,archive_sector,offset_of_palette,quick_hash
+title_text_2x/new_game.png,d7f83eac8b7aadf05532eadaf41afdec,128,16,5056,8888,226025,33296,92d17e99
+title_text_2x/continue.png,f3aed7feafa8a348c96f3e66c2ead4a0,128,16,5056,8888,226025,34384,b8ef1c0d
+title_text_2x/movie_gallery.png,5d20ad0150ae175b26908e32a194c86e,128,16,5056,8888,226025,35472,847fb280
+title_text_2x/voice_gallery.png,7d9777b921596a4bbff62d95fe85ad64,128,16,5056,8888,226025,36560,041b2c01
+title_text_2x/question_marks.png,1d57b11aa17eb409b2ed8b64d837c5c2,128,16,5056,8888,226025,37648,1998d2c6
+title_text_2x/copyright.png,d012c8ff2dcc9f99a8c81a4c40cfb566,512,32,5056,8888,226025,38736,71cf9247

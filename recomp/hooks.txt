@@ -1,0 +1,54 @@
+# Functions replaced in runtime/hooks.c; the original is emitted as orig_f_<addr>.
+08964974   # world map L/R camera turn, made frame-rate independent
+089669B4   # frame limiter: one-vblank cap for the 60 fps world map and battle
+08861628   # field depth map: copies alpha bytes into the framebuffer, one byte a pixel (native: per-row pointers)
+0897ADD0   # vector library (the only VFPU code in the game), natively: a + b
+0897AE04   # a - b
+0897AE38   # a * scalar
+0897AE68   # dot product
+0897AE98   # cross product
+0897AECC   # normalize
+0897AF0C   # length
+08816450   # the game's memcpy
+089CCB6C   # ground collision: do two point sets overlap in x and z?
+089CCCC4   # ground collision: is a point inside a polygon's bounding box?
+088088A4   # sceGuDrawArray: the GE starts on long lists while they are written
+0898AA48   # 4x4 matrix product
+08986788   # writes a mesh draw into the list
+08816830   # the game's memset
+08997A04   # LZ unpacker with byte runs (map streaming)
+089976B4   # LZ unpacker, ends at offset 0
+0885F624   # archive file from a sector number: linear walk of 14316 entries
+0886034C   # the main loop's wait for the next vblank
+0898F278   # draws the meshes of a scene node
+089CE724   # is the map between two points? (grid walk, ray against triangles)
+089CCE64   # is a point above or below a map polygon?
+0897CD04   # scenery animations: one step of 1/30 s
+08981B1C   # the same: texture frames
+089819B0   # the same: scrolling textures
+08983C54   # the same: fades
+089EEC24   # the world map's count of animation steps
+08923FA4   # the swirl before a battle: every frame of it
+08924C1C   # the swirl before a battle: copies the screen
+0888C244   # battle effects made for 30 frames a second: gravity of a thrown object
+0888ACB4   # the same: gravity
+088D60D0   # the same: gravity of flying pieces
+088781C8   # the same: size
+089DCE3C   # the same: size
+089A2888   # the same: size
+089AA058   # the same: size
+089B0840   # the same: size
+088A7E7C   # the same: angle
+088C0D0C   # the same: angle
+089DBA6C   # the same: height
+089D9FA0   # the same: height
+089C6018   # the same: height
+089DD44C   # the same: height
+089D86EC   # the same: speed
+089A252C   # the same: speeds from a table
+088BC4E8   # the same: number of particles
+089AC3B4   # the same: a speed that fades each frame
+089AD65C   # the same: a fading speed
+089AD010   # the same: a fading speed
+089AF720   # the same: a fading speed
+089CA2D0   # the same: a fading speed
