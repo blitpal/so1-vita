@@ -131,8 +131,8 @@ void input_script_parse(const char *s) {
     }
     if (g_ninp) LOG("HOST: %d scripted inputs\n", g_ninp);
 }
-/* SO1_LIVE=file: a script like SO1_INPUT put there is taken (and the file removed), its times
-   counted from that moment, to play a test run step by step. n:SHOT saves a picture then (Vita). */
+/* SO1_LIVE=file: a script like SO1_INPUT put there is taken, its times
+   counted from that moment (what the file holds: input_live_poll), to play a test run step by step. n:SHOT saves a picture then (Vita). */
 char g_live_shots[256];
 static uint32_t g_dump_at[16]; static int g_ndump;
 /* test runs: <n>:DUMP in a live script writes the game's memory to <SO1_LIVE>.<vblank>.bin */

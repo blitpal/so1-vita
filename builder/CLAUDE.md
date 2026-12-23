@@ -38,7 +38,7 @@ release has the app, never a vpk: the game's code is generated and compiled on t
 Only when the user asks for a release. These steps stay here, not in `docs/`: players don't make releases.
 
 1. Set the version in `VERSION`. In `CHANGELOG.md`, move the entries from "Unreleased" to a heading with the version and
-   date, and update the links at the bottom.
+   date, and update the links at the bottom: `[Unreleased]` compares with the new tag, `[1.2.3]` is its release page.
 2. Commit, tag that commit and push both: `git tag -a v1.2.3 -m "Version 1.2.3"`, `git push origin main v1.2.3`.
 3. From the tagged commit: `make vita`, then `python builder/package.py`. Try the zip as under "Rules".
 4. Make a GitHub release from the tag, with the changelog entry as its text and the zip attached. Never attach a vpk: it

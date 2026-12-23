@@ -34,8 +34,8 @@ Guest threads, the GPU and the platform layer are described below.
 - `host_pc.c` / `host_vita.c`: platform layer (files, time, input, audio out, save data, dialogs).
   `host_pc.c` serves Windows, Linux and macOS; `host_pc_dir.cpp` makes its folders with `std::filesystem`. Only the crash
   report and `SO1_AUDIO=1` are for Windows alone.
-- `third_party/`: vendored code outside the project's own sources (the Atrac3+ decoder).
-- Runtime settings are read with `getenv("SO1_...")`; each is documented where it is read.
+- `third_party/`: vendored code: the Atrac3+ decoder and vitaGL's shaders. `at3_shim/` in it is ours.
+- Runtime settings are read with `getenv("SO1_...")`. Useful ones are in `docs/BUILDING.md`; the rest only where they are read.
 
 ## Rules
 

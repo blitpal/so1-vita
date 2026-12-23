@@ -58,3 +58,9 @@ versions of copying, unpacking, vector math and collision tests, with the same r
 compares the two.
 
 **Platform.** `host_vita.c` and `host_pc.c`: files, time, input, sound output, save data, dialogs.
+
+## Builder app (`builder/`)
+
+A Windows app that does the same as the Makefile, for people without the tools. `package.py` packs it with the recompiler,
+Python and the runtime files that contain nothing from the game, already compiled. On the user's computer, `core.py`
+checks the disc image, downloads VitaSDK, runs the recompiler, compiles the game's code and makes the vpk. `app.py` is its window.

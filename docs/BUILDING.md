@@ -1,6 +1,6 @@
 # Building and installing
 
-The commands are the same on Windows (in MSYS2), Linux and macOS. To only make the package, the builder app for Windows is
+The commands are written for Windows (in MSYS2), and should work the same on Linux and macOS. To only make the package, the builder app for Windows is
 easier: see the [README](../README.md#with-the-builder-app-windows).
 
 ## 1. Tools
@@ -103,9 +103,8 @@ The version is in the file `VERSION`, as `MAJOR.MINOR.PATCH` ([Semantic Versioni
 The Vita shows it as `XX.YY`: 1.2.3 is `01.23` there, so each part goes up to 9 only. The first line of the log
 ([`log.txt`](#the-log-logtxt)) has the version and the commit it was built from; please include that line in a bug report.
 
-The LiveArea shows the version too, with a link to the project page: the Makefile puts it in place of `@VERSION@` in
-`assets/sce_sys/livearea/contents/template.xml`. If you publish a fork, change the link there. The dark box behind the
-version is `version_box.png` in the same folder.
+The LiveArea shows the version too, with a link to the project page. If you publish a fork, change the link in
+`assets/sce_sys/livearea/contents/template.xml`.
 
 ## Higher-resolution art (optional)
 
@@ -129,18 +128,19 @@ choose this project's folder. Finished `portraits.bin` and `uiart.bin` files wor
 left out, and the app says so. It also takes `psp_2x/` and `launchicon.png` for the icon and LiveArea
 (see `tools/make_art.py`).
 
-## Settings and testing
+## Settings
 
-There are no unit tests: run the game with scripted input and read `log.txt`.
+On the Vita, put settings in `ux0:data/so1/save/env.txt`, one `KEY=VALUE` a line. On PC they go at the end of the command line.
 
-```sh
-build/pc/so1 data save SO1_NOMOVIE=1 SO1_DUMP=60
-```
+| Setting | Effect |
+| --- | --- |
+| `SO1_NOMOVIE=1` | skips movies |
+| `SO1_AUTOLOAD=1` | Vita: loads the first save without the dialog |
+| `SO1_PORTRAITS=0` | the game's own pictures and interface art even if 2x versions are there |
+| `SO1_SCALE=n` | PC: size of the picture, 1 to 4 times the PSP's |
+| `SO1_SLOT=N` | PC: the save slot to use. Otherwise it saves to the first empty slot and loads the newest save |
 
-The arguments are the data folder, the save folder (log and frame dumps go there too) and any settings. On the Vita, put
-settings in `ux0:data/so1/save/env.txt`, one `KEY=VALUE` a line.
-
-### The log: `log.txt`
+## The log: `log.txt`
 
 The game writes this text file every time it runs. Nothing has to be switched on.
 
@@ -158,31 +158,34 @@ It starts with the version, the commit and the data folder. After that come, as 
 - technical messages that begin with their area, such as `GPU:`, `GE:`, `AUDIO:` or `SAVE:`, and the
   game's calls to the PSP system (the first 64 of each kind, then only a few);
 - problems: `UNIMPLEMENTED` (a PSP function the port lacks), `WARN`, and `FATAL` with the reason if the port had to stop;
-- the results of the self-tests below, if switched on, and in the `vitaprof` build the busiest functions.
+- the results of the [self-tests](#testing), if switched on, and in the `vitaprof` build the busiest functions.
 
 It is written twice a second, so after a sudden crash the last half second may be missing.
 
-### Settings
+## Testing
+
+For people who change the code. There are no unit tests: run the game with scripted input and read `log.txt`.
+
+```sh
+build/pc/so1 data save SO1_NOMOVIE=1 SO1_DUMP=60
+```
+
+The arguments are the data folder, the save folder (log and frame dumps go there too) and any settings.
 
 **Driving a test run**
 
 | Setting | Effect |
 | --- | --- |
 | `SO1_INPUT="vblank:BUTTON[+BUTTON]:length,..."` | scripted buttons: UP DOWN LEFT RIGHT CROSS CIRCLE SQUARE TRIANGLE L R START SELECT. CROSS skips cutscenes |
-| `SO1_LIVE=<file>` | takes scripts of the same form from this file while running, with times counted from then, and removes the file. `n:DUMP` writes the game's memory; `n:SHOT` saves the picture (`vitaprof` build only) |
-| `SO1_NOMOVIE=1` | skips movies |
-| `SO1_AUTOLOAD=1` | Vita: loads the first save without the dialog |
-| `SO1_SLOT=N` | PC: the save slot to use. Otherwise it saves to the first empty slot and loads the newest save |
+| `SO1_LIVE=<file>` | takes scripts from this file while running. It holds `<number> <script>`: the script is as above, with times counted from when it is read. For the next one, change the number too; the file stays. `n:DUMP` writes the game's memory; `n:SHOT` saves the picture (`vitaprof` build only) |
 
-**Pictures and files**
+**Pictures and files (PC)**
 
 | Setting | Effect |
 | --- | --- |
-| `SO1_DUMP=n` | PC: writes every n-th frame |
-| `SO1_SCALE=n` | PC: size of the picture, 1 to 4 times the PSP's |
-| `SO1_PORTRAITS=0` | the game's own pictures and interface art even if 2x versions are there |
-| `SO1_TEXDUMP=<dir>` | PC: writes every texture the game draws, once each, as raw `.tex` files (layout in `runtime/gpu.c`) |
-| `SO1_FILES=1` | PC: logs reads from the game's archive |
+| `SO1_DUMP=n` | writes every n-th frame |
+| `SO1_TEXDUMP=<dir>` | writes every texture the game draws, once each, as raw `.tex` files (layout in `runtime/gpu.c`) |
+| `SO1_FILES=1` | logs where the game reads in its archive |
 
 **Comparisons and self-tests**
 

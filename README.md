@@ -23,7 +23,7 @@ stands in for the PSP's kernel, GPU, audio and dialogs. It is not an emulator.
   functions are tied to addresses in this executable.
 - A Vita that runs homebrew, with about 1.1 GB free, or Vita3K.
 - For the builder app: 64-bit Windows 10 or 11, your disc image as a plain `.iso`, and the internet for the first build.
-- To build from the source: Windows (with MSYS2), Linux or macOS, with VitaSDK and Python 3. See
+- To build from the source: Windows with MSYS2, VitaSDK and Python 3. It should also build on Linux and macOS. See
   [docs/BUILDING.md](docs/BUILDING.md).
 
 ## With the builder app (Windows)
@@ -41,6 +41,8 @@ The app is not signed, so Windows may warn about it the first time.
 
 ## From the source, in short
 
+First put the [files from your disc](docs/BUILDING.md#2-files-from-your-own-disc) in `data/` and `assets/psp/`. Then:
+
 ```sh
 # on Linux and macOS: python3
 python recomp/recomp.py data/BOOT.BIN gen   # your BOOT.BIN -> C
@@ -57,7 +59,6 @@ Copy `BOOT.BIN`, `so1pack.bin` and `movie/` to `ux0:data/so1/`, then install the
 
 - [docs/BUILDING.md](docs/BUILDING.md): tools, files, build, install, settings, testing
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the recompiler and the runtime work
-- [builder/](builder): the builder app
 - [CHANGELOG.md](CHANGELOG.md): what changed in each version
 - [THIRD_PARTY.md](THIRD_PARTY.md): code from other projects and its licences
 

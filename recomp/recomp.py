@@ -1,8 +1,16 @@
 """PSP (Allegrex MIPS) -> C static recompiler for Star Ocean: First Departure.
 
-usage: python recomp.py BOOT.BIN OUTDIR
+Usage:   python recomp/recomp.py BOOT.BIN OUTDIR [--check] [--no-locals] [--poison]
+  BOOT.BIN      the game's decrypted executable (required, first)
+  OUTDIR        folder for the C files, made if it is not there; files with the same names are replaced (required, second)
+  --check       the code also tests that functions return where they should and keep the registers they must
+  --no-locals   turns off the pass that keeps guest registers in C locals (localize.py); returns are tested too
+  --poison      puts garbage in registers that nobody should read, so that a mistake of that pass shows
+The three options are for testing and off by default.
+Example: python recomp/recomp.py data/BOOT.BIN gen
 
-Writes OUTDIR/funcs.h, OUTDIR/code_NN.c, OUTDIR/table.c and OUTDIR/info.txt.
+Reads BOOT.BIN and, next to this script, patches.txt, hooks.txt, vram.txt, hot.txt and nids.txt.
+Writes OUTDIR/funcs.h, OUTDIR/code_NN.c, OUTDIR/table.c, OUTDIR/nidnames.h and OUTDIR/info.txt. Needs only Python.
 Generated code uses the macros and helpers in runtime/cpu.h.
 """
 import sys, os, struct, bisect, re
