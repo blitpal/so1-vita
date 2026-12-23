@@ -19,6 +19,7 @@ First version.
 - Movies and voices.
 - Building on Windows, Linux and macOS.
 - Version number on the Vita and, with the commit, in the first line of `log.txt`.
+- The version on the LiveArea, with a link to the project page.
 
 [Unreleased]: https://github.com/blitpal/so1-vita/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/blitpal/so1-vita/releases/tag/v1.0.0

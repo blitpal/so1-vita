@@ -6,4 +6,16 @@
   <gate>
     <startup-image>startup.png</startup-image>
   </gate>
+  <!-- The strip along the bottom: 840x150, its centre at 420,421 of bg.png. The Makefile fills in the version.
+       Seen on a Vita: x and y move the middle of the text away from that centre (y upwards), whatever align and
+       valign say. version_box.png, the dark box behind it, has the size of the strip: move both together. -->
+  <frame id="frame3">
+    <liveitem>
+      <background>version_box.png</background>
+      <text align="left" valign="bottom" text-align="left" word-wrap="off" x="359" y="-45">
+        <str size="20" color="#ffffff" shadow="on">v@VERSION@</str>
+      </text>
+      <target>https://github.com/blitpal/so1-vita</target>
+    </liveitem>
+  </frame>
 </livearea>

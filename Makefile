@@ -89,9 +89,14 @@ build/$(BV)/eboot.bin: build/$(BV)/so1.velf
 	$(VITASDK)/bin/vita-make-fself -c -at 0x0E $< $@
 build/$(BV)/param.sfo: VERSION
 	$(VITASDK)/bin/vita-mksfoex -s TITLE_ID=SOFD00001 -s APP_VER=$(APP_VER) -d ATTRIBUTE2=12 "Star Ocean First Departure" $@
-# icon, LiveArea, splash, save icon: made from the PSP artwork by tools/make_art.py
-ARTF = assets/saveicon.png $(addprefix assets/sce_sys/,icon0.png pic0.png $(addprefix livearea/contents/,bg.png startup.png template.xml))
-ART = $(foreach f,$(ARTF),-a $(f)=$(patsubst assets/%,%,$(f)))
+# icon, LiveArea, splash, save icon: made from the PSP artwork by tools/make_art.py (version_box.png is in the repository)
+ARTF = assets/saveicon.png $(addprefix assets/sce_sys/,icon0.png pic0.png $(addprefix livearea/contents/,bg.png startup.png version_box.png))
+ART = $(foreach f,$(ARTF),-a $(f)=$(patsubst assets/%,%,$(f))) -a build/$(BV)/template.xml=$(LAYOUT)
+# the LiveArea layout, with the version filled in
+LAYOUT := sce_sys/livearea/contents/template.xml
+build/$(BV)/template.xml: assets/$(LAYOUT) VERSION
+	@mkdir -p $(dir $@)
+	sed 's/@VERSION@/$(VERSION)/' $< > $@
 # larger portraits: dialogue, Status screen poses, name entry
 # which sets go in, with a comma between them: dialogue_2x_sharp (or dialogue_2x, the softer first set)
 # menu_2x_sharp, title_2x_sharp and items_2x_sharp; delete data/portraits.bin after changing this
@@ -103,7 +108,7 @@ SETS := $(subst $(comma), ,$(PORTRAITS))
 NOSETS := $(strip $(foreach s,$(SETS),$(if $(wildcard portraits/$(s)/*.png portraits/$(s)/*/*.png),,$(s))))
 PACKS := $(if $(SETS),$(if $(NOSETS),,data/portraits.bin)) $(if $(wildcard portraits/ui_2x/*_2x.png),data/uiart.bin)
 PACKARGS = $(foreach p,$(PACKS),-a $(p)=$(notdir $(p)))
-build/$(BV)/so1.vpk: build/$(BV)/eboot.bin build/$(BV)/param.sfo $(ARTF) $(PACKS)
+build/$(BV)/so1.vpk: build/$(BV)/eboot.bin build/$(BV)/param.sfo build/$(BV)/template.xml $(ARTF) $(PACKS)
 	$(if $(NOSETS),@echo "no portraits.bin in the vpk: no pictures for $(NOSETS)")
 	$(if $(filter data/uiart.bin,$(PACKS)),,@echo "no uiart.bin in the vpk: no pictures in portraits/ui_2x")
 	$(VITASDK)/bin/vita-pack-vpk -s build/$(BV)/param.sfo -b build/$(BV)/eboot.bin $(ART) $(PACKARGS) $@

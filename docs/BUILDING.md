@@ -89,6 +89,10 @@ The version is in the file `VERSION`, as `MAJOR.MINOR.PATCH` ([Semantic Versioni
 The Vita shows it as `XX.YY`: 1.2.3 is `01.23` there, so each part goes up to 9 only. The first line of the log
 ([`log.txt`](#the-log-logtxt)) has the version and the commit it was built from; please include that line in a bug report.
 
+The LiveArea shows the version too, with a link to the project page: the Makefile puts it in place of `@VERSION@` in
+`assets/sce_sys/livearea/contents/template.xml`. If you publish a fork, change the link there. The dark box behind the
+version is `version_box.png` in the same folder.
+
 To release:
 
 1. Set the new version in `VERSION`. In [CHANGELOG.md](../CHANGELOG.md), move the entries from "Unreleased" to a heading

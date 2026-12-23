@@ -36,6 +36,8 @@
 *.[pP][bB][pP]
 *.[aA][tT]3
 *.[pP][nN][gG]
+# the one picture that is ours: the plain dark box behind the version on the LiveArea
+!/assets/sce_sys/livearea/contents/version_box.png
 *.psarc
 *.apac
 *.tex
