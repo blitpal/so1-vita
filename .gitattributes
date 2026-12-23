@@ -1,5 +1,6 @@
 * text=auto
 Makefile text eol=lf
+VERSION text eol=lf
 *.sh text eol=lf
 # Vendored: byte for byte as upstream
 third_party/at3_standalone/** -text

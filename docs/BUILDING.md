@@ -78,6 +78,25 @@ game.** They are in `ux0:user/00/savedata/SOFD00001`.
 
 In Vita3K, install the vpk and put the same files in its `ux0/data/so1/`.
 
+## Versions and releases
+
+The version is in the file `VERSION`, as `MAJOR.MINOR.PATCH` ([Semantic Versioning](https://semver.org/)):
+
+- **PATCH:** fixes only.
+- **MINOR:** new features or settings; saves and installed data keep working.
+- **MAJOR:** something the player has to act on, such as saves or data files that no longer work.
+
+The Vita shows it as `XX.YY`: 1.2.3 is `01.23` there, so each part goes up to 9 only. The first line of the log
+([`log.txt`](#the-log-logtxt)) has the version and the commit it was built from; please include that line in a bug report.
+
+To release:
+
+1. Set the new version in `VERSION`. In [CHANGELOG.md](../CHANGELOG.md), move the entries from "Unreleased" to a heading
+   with the version and date.
+2. Commit, then tag that commit and push both: `git tag -a v1.2.3 -m "Version 1.2.3"`, `git push origin main v1.2.3`.
+3. A GitHub release made from the tag has the changelog entry as its text and the source only, never a vpk: that
+   contains the game.
+
 ## Higher-resolution art (optional)
 
 The port can replace the game's pictures with versions at twice the resolution (2x). They are the game's art, so none are included.
@@ -102,7 +121,31 @@ build/pc/so1 data save SO1_NOMOVIE=1 SO1_DUMP=60
 ```
 
 The arguments are the data folder, the save folder (log and frame dumps go there too) and any settings. On the Vita, put
-settings in `ux0:data/so1/save/env.txt`, one `KEY=VALUE` a line; the log is in the same folder.
+settings in `ux0:data/so1/save/env.txt`, one `KEY=VALUE` a line.
+
+### The log: `log.txt`
+
+The game writes this text file every time it runs. Nothing has to be switched on.
+
+| Where | File |
+| --- | --- |
+| Vita | `ux0:data/so1/save/log.txt` |
+| Vita3K | the same path inside its `ux0` folder |
+| PC | `log.txt` in the save folder given on the command line; also printed in the terminal |
+
+Each start begins a new log and keeps the one before it as `log_prev.txt`. After a crash, copy the log before starting the
+game twice more.
+
+It starts with the version, the commit and the data folder. After that come, as they happen:
+
+- technical messages that begin with their area, such as `GPU:`, `GE:`, `AUDIO:` or `SAVE:`, and the
+  game's calls to the PSP system (the first 64 of each kind, then only a few);
+- problems: `UNIMPLEMENTED` (a PSP function the port lacks), `WARN`, and `FATAL` with the reason if the port had to stop;
+- the results of the self-tests below, if switched on, and in the `vitaprof` build the busiest functions.
+
+It is written twice a second, so after a sudden crash the last half second may be missing.
+
+### Settings
 
 **Driving a test run**
 

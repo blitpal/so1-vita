@@ -15,6 +15,16 @@ PC_LIBS := -lpthread -lm
 PYTHON ?= python3
 endif
 
+# The version is in the file VERSION, as MAJOR.MINOR.PATCH. The Vita knows only XX.YY, so 1.2.3 becomes 01.23
+# there: each part must be a single digit.
+VERSION := $(shell tr -d '\r' < VERSION)
+APP_VER := $(shell tr -d '\r' < VERSION | sed -n 's/^\([0-9]\)\.\([0-9]\)\.\([0-9]\)$$/0\1.\2\3/p')
+ifeq ($(APP_VER),)
+$(error VERSION must be MAJOR.MINOR.PATCH with one digit each, not "$(VERSION)")
+endif
+# the commit, for the log: v1.0.0, or v1.0.0-3-gabc1234-dirty between releases; empty without git
+COMMIT := $(shell git describe --tags --always --dirty 2>/dev/null)
+
 GEN := $(sort $(wildcard gen/code_*.c)) gen/table.c
 RT  := runtime/main.c runtime/mem.c runtime/cpu_rt.c runtime/vfpu.c runtime/kernel.c \
        runtime/hle.c runtime/io.c runtime/ge.c runtime/gpu.c runtime/media.c runtime/audio.c runtime/savedata.c runtime/hooks.c runtime/portraits.c runtime/ui.c
@@ -23,7 +33,7 @@ AT3 := $(sort $(wildcard third_party/at3_standalone/*.cpp)) runtime/at3_bridge.c
 # the standard is named because Apple's Clang starts from C++98
 AT3FLAGS := -std=gnu++17 -O2 -Ithird_party/at3_shim -Ithird_party/at3_standalone
 
-CFLAGS_COMMON := -Iruntime -Igen -std=gnu11 -fwrapv -fno-strict-aliasing -Wno-unused-label -Wno-unused-variable
+CFLAGS_COMMON := -Iruntime -Igen -Ibuild -std=gnu11 -fwrapv -fno-strict-aliasing -Wno-unused-label -Wno-unused-variable
 
 PC_CC ?= gcc
 PC_OBJ := $(patsubst %.c,build/pc/%.o,$(GEN) $(RT) runtime/rb_soft.c runtime/host_pc.c) $(patsubst %.cpp,build/pc/%.o,$(AT3) runtime/host_pc_dir.cpp)
@@ -36,7 +46,15 @@ build/pc/%.o: %.c runtime/cpu.h runtime/runtime.h runtime/gpu.h
 	$(PC_CC) $(CFLAGS_COMMON) -DSO1_TRACE -DSO1_WATCH -O1 -g -c $< -o $@
 build/pc/so1$(EXE): $(PC_OBJ)
 	$(PC_CXX) $^ -o $@ $(PC_LIBS)
+build/pc/runtime/main.o: build/version.h
 pc: build/pc/so1$(EXE)
+
+# written only when it changes, so that main.c is compiled again only then
+build/version.h: FORCE
+	@mkdir -p build
+	@line='#define SO1_VERSION "$(VERSION) ($(or $(COMMIT),commit unknown))"'; \
+	  [ "$$line" = "$$(cat $@ 2>/dev/null)" ] || echo "$$line" > $@
+FORCE:
 
 # the usual places; set VITASDK for another
 VITASDK ?= $(firstword $(wildcard /opt/vitasdk /usr/local/vitasdk) /usr/local/vitasdk)
@@ -52,6 +70,7 @@ build/$(BV)/%.o: %.cpp
 build/$(BV)/%.o: %.c runtime/cpu.h runtime/runtime.h runtime/gpu.h
 	@mkdir -p $(dir $@)
 	$(VCC) $(CFLAGS_COMMON) -O2 -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard $(VFLAGS) -c $< -o $@
+build/$(BV)/runtime/main.o: build/version.h
 VITA_LIBS := -lpthread -lm -lSceAudio_stub -lSceCtrl_stub -lScePower_stub -lSceIofilemgr_stub -lSceDisplay_stub \
              -lSceSysmem_stub -lSceGxm_stub -lSceAppUtil_stub -lSceCommonDialog_stub -lSceVideodec_stub -lSceSysmodule_stub
 # vita-elf-create crashes when the code segment ends right below the data segment:
@@ -68,8 +87,8 @@ build/$(BV)/so1.velf: build/$(BV)/so1.elf
 	$(VITASDK)/bin/vita-elf-create $< $@
 build/$(BV)/eboot.bin: build/$(BV)/so1.velf
 	$(VITASDK)/bin/vita-make-fself -c -at 0x0E $< $@
-build/$(BV)/param.sfo:
-	$(VITASDK)/bin/vita-mksfoex -s TITLE_ID=SOFD00001 -d ATTRIBUTE2=12 "Star Ocean First Departure" $@
+build/$(BV)/param.sfo: VERSION
+	$(VITASDK)/bin/vita-mksfoex -s TITLE_ID=SOFD00001 -s APP_VER=$(APP_VER) -d ATTRIBUTE2=12 "Star Ocean First Departure" $@
 # icon, LiveArea, splash, save icon: made from the PSP artwork by tools/make_art.py
 ARTF = assets/saveicon.png $(addprefix assets/sce_sys/,icon0.png pic0.png $(addprefix livearea/contents/,bg.png startup.png template.xml))
 ART = $(foreach f,$(ARTF),-a $(f)=$(patsubst assets/%,%,$(f)))
@@ -100,4 +119,4 @@ vita: build/vita/so1.vpk
 vitaprof:
 	$(MAKE) build/vitaprof/so1.vpk BV=vitaprof VFLAGS=-DSO1_PROF
 
-.PHONY: pc vita vitaprof
+.PHONY: pc vita vitaprof FORCE

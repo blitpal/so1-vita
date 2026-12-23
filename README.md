@@ -17,8 +17,6 @@ stands in for the PSP's kernel, GPU, audio and dialogs. It is not an emulator.
 - Movies and voices through the Vita's video decoder and a built-in ATRAC3+ decoder.
 - Optional higher-resolution art, if you make your own (see [docs/BUILDING.md](docs/BUILDING.md#higher-resolution-art-optional)).
 
-Developed and tested by one person on one Vita, and in Vita3K. The PC build is a development tool without a window.
-
 ## What you need
 
 - Your own copy of the game, USA version (ULUS10374). Other versions will not work: patches and replaced
@@ -44,6 +42,7 @@ Copy `BOOT.BIN`, `so1pack.bin` and `movie/` to `ux0:data/so1/`, then install the
 
 - [docs/BUILDING.md](docs/BUILDING.md): tools, files, build, install, settings, testing
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the recompiler and the runtime work
+- [CHANGELOG.md](CHANGELOG.md): what changed in each version
 - [THIRD_PARTY.md](THIRD_PARTY.md): code from other projects and its licences
 
 ## Legal
