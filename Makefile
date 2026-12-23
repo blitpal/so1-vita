@@ -104,7 +104,7 @@ build/$(BV)/template.xml: assets/$(LAYOUT) VERSION
 	@mkdir -p $(dir $@)
 	sed 's/@VERSION@/$(VERSION)/' $< > $@
 # larger pictures: the sets that go in, with a comma between them; delete data/portraits.bin after changing this
-PORTRAITS ?= dialogue_2x_sharp,menu_2x_sharp,title_2x_sharp,items_2x_sharp,title_text_2x
+PORTRAITS ?= dialogue_2x,menu_2x,title_2x,items_2x,title_text_2x
 comma := ,
 # The pictures are not in the repository. A pack goes into the vpk only when its pictures are
 # here (for portraits.bin: those of every set in PORTRAITS); without it the game shows its own.

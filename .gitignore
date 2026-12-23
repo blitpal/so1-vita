@@ -11,10 +11,10 @@
 # Art: everything stays out except the lists that say which picture replaces which
 /art2x/*
 !/art2x/CLAUDE.md
-!/art2x/dialogue_2x_sharp_sources.csv
-!/art2x/menu_2x_sharp_sources.csv
-!/art2x/title_2x_sharp_sources.csv
-!/art2x/items_2x_sharp_sources.csv
+!/art2x/dialogue_2x_sources.csv
+!/art2x/menu_2x_sources.csv
+!/art2x/title_2x_sources.csv
+!/art2x/items_2x_sources.csv
 !/art2x/title_text_2x_sources.csv
 
 # LiveArea art comes from the game's own pictures; only the layout file is ours

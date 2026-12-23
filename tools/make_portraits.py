@@ -2,8 +2,8 @@
 
 Usage:   python tools/make_portraits.py [OUT [SETS]]
   OUT    file to write; default data/portraits.bin
-  SETS   names of sets, with a comma and no space between them; default dialogue_2x_sharp
-Example: python tools/make_portraits.py data/portraits.bin items_2x_sharp,title_text_2x
+  SETS   names of sets, with a comma and no space between them; default dialogue_2x
+Example: python tools/make_portraits.py data/portraits.bin items_2x,title_text_2x
 `make vita` runs it with the sets in the Makefile's PORTRAITS. Needs Pillow.
 
 Reads, for each set:
@@ -51,7 +51,7 @@ def qoi(px):
 
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'data', 'portraits.bin')
-    name = sys.argv[2] if len(sys.argv) > 2 else 'dialogue_2x_sharp'
+    name = sys.argv[2] if len(sys.argv) > 2 else 'dialogue_2x'
     rows = [r for n in name.split(',') for r in csv.DictReader(open(os.path.join(ROOT, 'art2x', n + '_sources.csv')))]
     head, body = b'', b''
     base = 8 + 36 * len(rows)

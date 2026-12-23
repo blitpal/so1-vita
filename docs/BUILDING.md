@@ -108,25 +108,70 @@ The LiveArea shows the version too, with a link to the project page. If you publ
 
 ## Higher-resolution art (optional)
 
-The port can replace the game's pictures with versions at twice the resolution (2x). They are the game's art, so none are included.
+The original PSP art was drawn for a 480x272 screen. The port can replace it with art at twice the resolution (2x), which
+matches the Vita's 960x544. Anything without a 2x version keeps the PSP original.
 
-- **Portraits, menu pictures, items, title:** `art2x/<set>_sources.csv` lists, for each picture, the file name
-  under `art2x/`, the MD5 of the original (palette and pixels) and its size (256x256 if not given). Each PNG must be
-  exactly twice that size. `SO1_TEXDUMP=<dir>` on PC writes the textures the game draws. To use only some sets:
-  `make vita PORTRAITS=items_2x_sharp`. A set needs every picture in its list.
-- **Title words:** `python tools/make_title_text.py` draws them (needs `data/so1pack.bin` and Windows' Yu Gothic
-  fonts; on Linux and macOS give the folder with copies of `YuGothB.ttc` and `YuGothM.ttc`). To use only these: `make vita PORTRAITS=title_text_2x`.
-- **Interface art:** `tools/make_ui_art.py` describes the files it expects in `art2x/ui_2x/`.
-- **Icon, LiveArea, splash and picture for saves:** `ICON0.png` (288x160), `PIC1.png` (960x544) and `SAVEICON.png` (288x160, the
-  picture for saves) in `assets/psp_2x/`. Any that is missing is enlarged from the disc's.
-- **Start button on the LiveArea:** `assets/launchicon.png` (280x158). Without it the button shows the disc's icon.
+This repository has no 2x art, because it would be derived from the PSP original. You supply your own.
 
-Delete `data/portraits.bin` after changing a set. After changing a picture in `assets/`, run `python tools/make_art.py` again.
+### What can be replaced
 
-**For the builder app**, put the same folders (`dialogue_2x_sharp`, `ui_2x` and so on) in one folder or `.zip`, or
-choose this project's folder. Finished `portraits.bin` and `uiart.bin` files work too. A set with missing pictures is
-left out, and the app says so. It also takes `psp_2x/` and `launchicon.png` for the icon and LiveArea
-(see `tools/make_art.py`).
+Make a folder in `art2x/` for each kind of art you want to replace. One is enough, but each folder must be complete.
+
+| Your folder | PSP art it replaces | Files |
+| --- | --- | --- |
+| `dialogue_2x` | character portraits in dialogue | 114 |
+| `menu_2x` | characters in the menus and on the name screen | 42 |
+| `items_2x` | items | 405 |
+| `title_2x` | title logo and some bigger portraits | 17 |
+| `title_text_2x` | words on the title screen, such as "New Game" | 6 |
+| `ui_2x` | icons, window frames, buttons and battle signs | see [below](#making-your-own) |
+
+The icon and the LiveArea can have 2x art too. These files go in `assets/`, and each one is optional:
+
+| File in `assets/` | What it is | Size |
+| --- | --- | --- |
+| `psp_2x/ICON0.png` | the game's icon | 288x160 |
+| `psp_2x/PIC1.png` | the LiveArea background and splash screen | 960x544 |
+| `psp_2x/SAVEICON.png` | the image on your saves | 288x160 |
+| `launchicon.png` | the LiveArea's Start button | 280x158 |
+
+### Adding the art
+
+**With the builder app:** put the folders you have (and `psp_2x` and `launchicon.png`, if you made them) together in one
+folder or `.zip`, and choose it under "Larger art". The app tells you if it leaves out a folder because files are missing.
+
+**From the source:** put the folders in `art2x/`, and build with the names of those you have, with commas and no spaces:
+
+```sh
+rm -f data/portraits.bin
+make vita PORTRAITS=items_2x,title_text_2x
+```
+
+- If you have the first five folders, `make vita` is enough. If one that you name is missing, none of them are used.
+- Don't name `ui_2x`: it is used whenever it is there.
+- Run the `rm` line again whenever you change the art or the list of folders.
+- After changing a file in `assets/`, run `python tools/make_art.py` before `make vita`.
+
+### Making your own
+
+**The title words** are the easy ones: a script draws them, with fonts that come with Windows.
+
+```sh
+python tools/make_title_text.py
+```
+
+On Linux and macOS, copy `YuGothB.ttc` and `YuGothM.ttc` from Windows and add their folder to the command.
+
+**Portraits, menus, items and logo** take some technical skill, as there is no ready-made tool to extract the PSP art:
+
+1. Get the originals. The [PC build](#4-build) saves every texture the game draws if you start it with
+   `SO1_TEXDUMP=<folder>`. These are raw `.tex` files that you have to convert yourself; `runtime/gpu.c` has their layout.
+2. Enlarge each one to exactly twice its width and height, with any program, and save it as PNG.
+3. Give it the right name. The list `art2x/<folder>_sources.csv` has the file name for each original, which it identifies
+   by the MD5 checksum of its palette and pixels.
+
+**The interface art** (`ui_2x`) is the hardest: most of it must keep the game's 16 colour numbers. The start of
+`tools/make_ui_art.py` describes the files.
 
 ## Settings
 
