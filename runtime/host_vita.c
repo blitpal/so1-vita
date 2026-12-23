@@ -260,8 +260,8 @@ void host_sd_recover(void) {
     apputil_init();
 }
 
-/* The slot's picture: the PSP save icon at the size Vita lists use (160x90, the game's own
-   ICON0.PNG is 144x80), from the package; every save keeps a copy as SLOT.PNG. */
+/* The slot's picture: the one the game gives its saves (144x80), at the size Vita lists use
+   (160x90), from the package; every save keeps a copy as SLOT.PNG. */
 #define SLOT_ICON "SLOT.PNG"
 static uint8_t g_icon[32768];
 static int slot_icon(void) {             /* its size, 0 if missing */

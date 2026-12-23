@@ -217,7 +217,7 @@ class Builder:
             boot = iso.read('PSP_GAME/SYSDIR/BOOT.BIN')
             assert hashlib.sha256(boot).hexdigest() == BOOT_SHA256
             self.log('Disc image: correct (SHA-256 %s)' % h.hexdigest())
-            return boot, {n: iso.read('PSP_GAME/' + n) for n in ('ICON0.PNG', 'PIC1.PNG')}
+            return boot, {n: iso.read('PSP_GAME/' + n) for n in ('ICON0.PNG', 'PIC1.PNG')}, iso.find('PSP_GAME/USRDIR/so1pack.bin')[0] * 2048
         finally: iso.close(); self.step('check', 1)
 
     def prepare(self):
@@ -296,9 +296,8 @@ class Builder:
         for n in 'ICON0', 'PIC1', 'SAVEICON':
             p = look('psp_2x', n + '.png')
             if p: take(p, 'assets', 'psp_2x', n + '.png'); used.append('psp_2x/%s.png' % n)
-        for n, d in ('SAVEICON.PNG', 'assets/psp'), ('launchicon.png', 'assets'):
-            p = look(n)
-            if p: take(p, d, n); used.append(n)
+        p = look('launchicon.png')
+        if p: take(p, 'assets', 'launchicon.png'); used.append('launchicon.png')
         if not used:
             raise BuildError('No art was found in:\n%s\n\nIt must have folders named like the sets: %s, ui_2x.' % (self.art, ', '.join(self.info['sets'])))
         self.log('Art: ' + ', '.join(used))
@@ -406,7 +405,7 @@ class Builder:
         """Does everything; returns the path of the vpk. Raises BuildError or Cancelled."""
         t = time.time(); self.lockfile = None
         try:
-            boot, pics = self.check()
+            boot, pics, pack = self.check()
             os.makedirs(self.out, exist_ok=True)
             self.prepare(); self.space()
             sets = self.find_art()
@@ -414,7 +413,7 @@ class Builder:
                 with open(self.w('assets', 'psp', n), 'wb') as f: f.write(d)
             self.step('check', 1, 'Translating the game to C' + (' and copying its files' if self.files else ''))
             def tool(name, *args): self.step(name, 0); self.python(*args); self.step(name, 1)
-            work = [self.get_toolchain, lambda: self.recompile(boot), lambda: tool('icons', 'tools/make_art.py')]
+            work = [self.get_toolchain, lambda: self.recompile(boot), lambda: tool('icons', 'tools/make_art.py', os.path.abspath(self.iso_path), str(pack))]
             if sets: work.append(lambda: tool('portraits', 'tools/make_portraits.py', 'portraits.bin', ','.join(sets)))
             else: self.step('portraits', 1)
             if os.path.isdir(self.w('portraits', 'ui_2x')): work.append(lambda: tool('ui', 'tools/make_ui_art.py', 'uiart.bin'))

@@ -6,7 +6,7 @@ Without parameters it opens the window. With them it builds without one and prin
   --out FOLDER    where so1.vpk and so1/ go; made if it is not there (required)
   --art PATH      folder or .zip with the art; default: none. It has the folders of portraits/ in the repository
                   (dialogue_2x_sharp and so on, ui_2x), or portraits.bin and uiart.bin; also taken if they are
-                  there: psp_2x/, launchicon.png, SAVEICON.PNG
+                  there: psp_2x/, launchicon.png
   --no-files      leave out so1/, the 1 GB of game files for the memory card
 Example: python\\python.exe app\\app.py --iso game.iso --out result --art my_art
 The first build needs the internet: it downloads the compiler (VitaSDK, 105 MB).

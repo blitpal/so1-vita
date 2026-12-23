@@ -45,9 +45,6 @@ encrypted one and does not work. Check it with `sha256sum data/BOOT.BIN` (macOS:
 db28d7fc418155a083e4166965afd93b7bd4d99ce67948587c773323f0e79979
 ```
 
-Optional, for the logo on the icon and Start button: `ICON0.PNG` from one of your PSP save folders, as
-`assets/psp/SAVEICON.PNG`. Without it the disc's icon is used.
-
 ## 3. Generate
 
 ```sh
@@ -116,12 +113,15 @@ The port can replace the game's pictures with versions at twice the resolution (
 - **Title words:** `python tools/make_title_text.py` draws them (needs `data/so1pack.bin` and Windows' Yu Gothic
   fonts; on Linux and macOS give the folder with copies of `YuGothB.ttc` and `YuGothM.ttc`). To use only these: `make vita PORTRAITS=title_text_2x`.
 - **Interface art:** `tools/make_ui_art.py` describes the files it expects in `portraits/ui_2x/`.
+- **Icon, LiveArea, splash and picture for saves:** `ICON0.png` (288x160), `PIC1.png` (960x544) and `SAVEICON.png` (288x160, the
+  picture for saves) in `assets/psp_2x/`. Any that is missing is enlarged from the disc's.
+- **Start button on the LiveArea:** `assets/launchicon.png` (280x158). Without it the button shows the disc's icon.
 
-Delete `data/portraits.bin` after changing a set.
+Delete `data/portraits.bin` after changing a set. After changing a picture in `assets/`, run `python tools/make_art.py` again.
 
 **For the builder app**, put the same folders (`dialogue_2x_sharp`, `ui_2x` and so on) in one folder or `.zip`, or
 choose this project's folder. Finished `portraits.bin` and `uiart.bin` files work too. A set with missing pictures is
-left out, and the app says so. It also takes `psp_2x/`, `launchicon.png` and `SAVEICON.PNG` for the icon and LiveArea
+left out, and the app says so. It also takes `psp_2x/` and `launchicon.png` for the icon and LiveArea
 (see `tools/make_art.py`).
 
 ## Settings and testing

@@ -10,6 +10,11 @@ the numbers [Semantic Versioning](https://semver.org/); see [docs/BUILDING.md](d
 - Builder app for Windows: makes the vpk and the files for the memory card from your disc image, with optional
   higher-resolution art. It downloads the compiler by itself the first time.
 
+### Changed
+
+- Without a picture of your own, the LiveArea's Start button shows the game's PSP icon instead of a copy of the background.
+- The logo on the Vita icon and the picture on saves come from the disc's files; no PSP save is needed for them.
+
 ## [1.0.0] - 2026-12-22
 
 First version.

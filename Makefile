@@ -95,7 +95,7 @@ SFO := -s TITLE_ID=SOFD00001 -s APP_VER=$(APP_VER) -d ATTRIBUTE2=12
 TITLE := Star Ocean First Departure
 build/$(BV)/param.sfo: VERSION
 	$(VITASDK)/bin/vita-mksfoex $(SFO) "$(TITLE)" $@
-# icon, LiveArea, splash, save icon: made from the PSP artwork by tools/make_art.py (version_box.png is in the repository)
+# icon, LiveArea, splash, picture for saves: made from the PSP artwork by tools/make_art.py (version_box.png is in the repository)
 ARTF = assets/saveicon.png $(addprefix assets/sce_sys/,icon0.png pic0.png $(addprefix livearea/contents/,bg.png startup.png version_box.png))
 ART = $(foreach f,$(ARTF),-a $(f)=$(patsubst assets/%,%,$(f))) -a build/$(BV)/template.xml=$(LAYOUT)
 # the LiveArea layout, with the version filled in
