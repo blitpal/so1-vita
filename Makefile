@@ -103,25 +103,23 @@ LAYOUT := sce_sys/livearea/contents/template.xml
 build/$(BV)/template.xml: assets/$(LAYOUT) VERSION
 	@mkdir -p $(dir $@)
 	sed 's/@VERSION@/$(VERSION)/' $< > $@
-# larger portraits: dialogue, Status screen poses, name entry
-# which sets go in, with a comma between them: dialogue_2x_sharp (or dialogue_2x, the softer first set)
-# menu_2x_sharp, title_2x_sharp and items_2x_sharp; delete data/portraits.bin after changing this
+# larger pictures: the sets that go in, with a comma between them; delete data/portraits.bin after changing this
 PORTRAITS ?= dialogue_2x_sharp,menu_2x_sharp,title_2x_sharp,items_2x_sharp,title_text_2x
 comma := ,
 # The pictures are not in the repository. A pack goes into the vpk only when its pictures are
 # here (for portraits.bin: those of every set in PORTRAITS); without it the game shows its own.
 SETS := $(subst $(comma), ,$(PORTRAITS))
-NOSETS := $(strip $(foreach s,$(SETS),$(if $(wildcard portraits/$(s)/*.png portraits/$(s)/*/*.png),,$(s))))
-PACKS := $(if $(SETS),$(if $(NOSETS),,data/portraits.bin)) $(if $(wildcard portraits/ui_2x/*_2x.png),data/uiart.bin)
+NOSETS := $(strip $(foreach s,$(SETS),$(if $(wildcard art2x/$(s)/*.png art2x/$(s)/*/*.png),,$(s))))
+PACKS := $(if $(SETS),$(if $(NOSETS),,data/portraits.bin)) $(if $(wildcard art2x/ui_2x/*_2x.png),data/uiart.bin)
 PACKARGS = $(foreach p,$(PACKS),-a $(p)=$(notdir $(p)))
 build/$(BV)/so1.vpk: build/$(BV)/eboot.bin build/$(BV)/param.sfo build/$(BV)/template.xml $(ARTF) $(PACKS)
 	$(if $(NOSETS),@echo "no portraits.bin in the vpk: no pictures for $(NOSETS)")
-	$(if $(filter data/uiart.bin,$(PACKS)),,@echo "no uiart.bin in the vpk: no pictures in portraits/ui_2x")
+	$(if $(filter data/uiart.bin,$(PACKS)),,@echo "no uiart.bin in the vpk: no pictures in art2x/ui_2x")
 	$(VITASDK)/bin/vita-pack-vpk -s build/$(BV)/param.sfo -b build/$(BV)/eboot.bin $(ART) $(PACKARGS) $@
-data/portraits.bin: tools/make_portraits.py $(patsubst %,portraits/%_sources.csv,$(SETS))
+data/portraits.bin: tools/make_portraits.py $(patsubst %,art2x/%_sources.csv,$(SETS))
 	$(PYTHON) tools/make_portraits.py $@ $(PORTRAITS)
 # interface art (Camp icons, frames, buttons) at twice the size
-data/uiart.bin: tools/make_ui_art.py $(wildcard portraits/ui_2x/*.png portraits/ui_2x/pictures/*.png)
+data/uiart.bin: tools/make_ui_art.py $(wildcard art2x/ui_2x/*.png art2x/ui_2x/pictures/*.png)
 	$(PYTHON) tools/make_ui_art.py $@
 vita: build/vita/so1.vpk
 

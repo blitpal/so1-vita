@@ -7,8 +7,8 @@ Example: python3 tools/make_title_text.py ~/fonts
 Afterwards delete data/portraits.bin, so that `make vita` packs it again. Needs Pillow.
 
 Reads:   data/so1pack.bin                      only archive file 5056, to recognise the originals
-Writes:  portraits/title_text_2x/*.png
-         portraits/title_text_2x_sources.csv   for tools/make_portraits.py
+Writes:  art2x/title_text_2x/*.png
+         art2x/title_text_2x_sources.csv   for tools/make_portraits.py
 
 The lettering is that of the English Second Evolution (Yu Gothic Bold, white with a dark outline; copyright lines in
 Yu Gothic Medium), and of its size: measured on its title screen (New Game 127 pixels wide, Movie Gallery 159).
@@ -63,12 +63,12 @@ def fnv(b):
     return h
 
 
-out = os.path.join(ROOT, 'portraits', 'title_text_2x'); os.makedirs(out, exist_ok=True)
+out = os.path.join(ROOT, 'art2x', 'title_text_2x'); os.makedirs(out, exist_ok=True)
 with open(os.path.join(ROOT, 'data', 'so1pack.bin'), 'rb') as f: f.seek(SECTOR * 2048); b = f.read(SIZE)
 rows = []
 for name, off, w, h, im in [(n, o, 128, 16, word(t, x, y)) for n, o, t, x, y in WORDS] + [('question_marks', 0x9310, 128, 16, marks()), ('copyright', 0x9750, 512, 32, copyright())]:
     n = w * h // 2; px = b[off + 64:off + 64 + n]; q = 2048 if n >= 4096 else n // 2
     im.save(os.path.join(out, name + '.png'), optimize=True)
     rows.append([f'title_text_2x/{name}.png', hashlib.md5(b[off:off + 64] + px).hexdigest(), w, h, 5056, '8888', SECTOR, off, '%08x' % fnv(px[q:q + 64])])
-with open(os.path.join(ROOT, 'portraits', 'title_text_2x_sources.csv'), 'w', newline='') as f:
+with open(os.path.join(ROOT, 'art2x', 'title_text_2x_sources.csv'), 'w', newline='') as f:
     csv.writer(f).writerows([['file', 'md5_palette_and_pixels_of_original', 'original_width', 'original_height', 'archive_file', 'palette_format', 'archive_sector', 'offset_of_palette', 'quick_hash']] + rows)

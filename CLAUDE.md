@@ -10,7 +10,7 @@ Each folder has its own CLAUDE.md, loaded when you work in that folder:
 
 - `recomp/CLAUDE.md`: the recompiler, the text lists, regenerating `gen/`.
 - `runtime/CLAUDE.md`: kernel, system calls, GPU, platform layer.
-- `portraits/CLAUDE.md`: the 2x art sets and their pack.
+- `art2x/CLAUDE.md`: the 2x art sets and their pack.
 - `tools/CLAUDE.md`: build helper scripts and assets.
 - `builder/CLAUDE.md`: the Windows app that makes the vpk from a disc image; it is what a release has.
 

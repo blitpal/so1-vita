@@ -110,13 +110,13 @@ The LiveArea shows the version too, with a link to the project page. If you publ
 
 The port can replace the game's pictures with versions at twice the resolution (2x). They are the game's art, so none are included.
 
-- **Portraits, menu pictures, items, title:** `portraits/<set>_sources.csv` lists, for each picture, the file name
-  under `portraits/`, the MD5 of the original (palette and pixels) and its size (256x256 if not given). Each PNG must be
+- **Portraits, menu pictures, items, title:** `art2x/<set>_sources.csv` lists, for each picture, the file name
+  under `art2x/`, the MD5 of the original (palette and pixels) and its size (256x256 if not given). Each PNG must be
   exactly twice that size. `SO1_TEXDUMP=<dir>` on PC writes the textures the game draws. To use only some sets:
   `make vita PORTRAITS=items_2x_sharp`. A set needs every picture in its list.
 - **Title words:** `python tools/make_title_text.py` draws them (needs `data/so1pack.bin` and Windows' Yu Gothic
   fonts; on Linux and macOS give the folder with copies of `YuGothB.ttc` and `YuGothM.ttc`). To use only these: `make vita PORTRAITS=title_text_2x`.
-- **Interface art:** `tools/make_ui_art.py` describes the files it expects in `portraits/ui_2x/`.
+- **Interface art:** `tools/make_ui_art.py` describes the files it expects in `art2x/ui_2x/`.
 - **Icon, LiveArea, splash and picture for saves:** `ICON0.png` (288x160), `PIC1.png` (960x544) and `SAVEICON.png` (288x160, the
   picture for saves) in `assets/psp_2x/`. Any that is missing is enlarged from the disc's.
 - **Start button on the LiveArea:** `assets/launchicon.png` (280x158). Without it the button shows the disc's icon.

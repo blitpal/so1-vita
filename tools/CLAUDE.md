@@ -1,7 +1,7 @@
 # tools/ : build helpers
 
-- `make_portraits.py`: builds `data/portraits.bin` from `portraits/`. See `portraits/CLAUDE.md`.
-- `make_ui_art.py`: builds `data/uiart.bin` from `portraits/ui_2x/`. The Makefile runs it.
+- `make_portraits.py`: builds `data/portraits.bin` from `art2x/`. See `art2x/CLAUDE.md`.
+- `make_ui_art.py`: builds `data/uiart.bin` from `art2x/ui_2x/`. The Makefile runs it.
 - `make_art.py`: rebuilds the Vita icon, LiveArea, splash and picture for saves in `assets/`. Output is 8-bit palette
   PNGs of exact sizes. `assets/launchicon.png` (280x158, the Start button) is drawn by hand and not in
   the repository: use it as it is, never regenerate it. Without it the button shows the disc's ICON0.

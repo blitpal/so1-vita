@@ -4,7 +4,7 @@ Usage:   python app\\app.py [--iso FILE --out FOLDER [--art FOLDER_OR_ZIP] [--no
 Without parameters it opens the window. With them it builds without one and prints the log:
   --iso FILE      disc image of the USA version, plain .iso (required)
   --out FOLDER    where so1.vpk and so1/ go; made if it is not there (required)
-  --art PATH      folder or .zip with the art; default: none. It has the folders of portraits/ in the repository
+  --art PATH      folder or .zip with the art; default: none. It has the folders of art2x/ in the repository
                   (dialogue_2x_sharp and so on, ui_2x), or portraits.bin and uiart.bin; also taken if they are
                   there: psp_2x/, launchicon.png
   --no-files      leave out so1/, the 1 GB of game files for the memory card

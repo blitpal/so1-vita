@@ -1,8 +1,9 @@
-# portraits/ : 2x art sources
+# art2x/ : 2x art sources
 
-The 2x replacement pictures. Each set is a folder `portraits/<set>/` with a `<set>_sources.csv` (the mapping
+The 2x replacement pictures. Each set is a folder `art2x/<set>/` with a `<set>_sources.csv` (the mapping
 from sources to pictures) and its PNGs. The sets are built into `data/portraits.bin` by
-`tools/make_portraits.py` (needs Python with Pillow).
+`tools/make_portraits.py` (needs Python with Pillow). The pack, `runtime/portraits.c` and the settings keep the name
+"portraits" from when there were only those: don't rename them, people use the pack and `SO1_PORTRAITS`.
 
 ## Build
 

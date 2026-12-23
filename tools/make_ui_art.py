@@ -2,9 +2,9 @@
 
 Usage:   python tools/make_ui_art.py [OUT]
   OUT    file to write; default data/uiart.bin
-`make vita` runs it when portraits/ui_2x/ has pictures. Needs Pillow.
+`make vita` runs it when art2x/ui_2x/ has pictures. Needs Pillow.
 
-Reads, in portraits/ui_2x/ (these pictures are not in the repository):
+Reads, in art2x/ui_2x/ (these pictures are not in the repository):
   <sheet>_original.png, <sheet>_2x.png
       for each sheet: icons, camp, system, flags, battle (all five are needed). Palette PNGs, 256 and 512 pixels wide,
       with colour numbers 0-15 as in the game's texture. Squares of 8x8 that are all 0 in the original are left alone
@@ -20,7 +20,7 @@ picture: width and height of the original, its 16 colours (RGBA), its pixels, 25
 import os, struct, sys
 from PIL import Image
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-SRC = os.path.join(ROOT, 'portraits', 'ui_2x')
+SRC = os.path.join(ROOT, 'art2x', 'ui_2x')
 SHEETS = 'icons', 'camp', 'system', 'flags', 'battle'
 Z = [(sum((i >> 2 * b + 1 & 1) << b for b in range(4)), sum((i >> 2 * b & 1) << b for b in range(4))) for i in range(256)]
 

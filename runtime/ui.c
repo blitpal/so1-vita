@@ -1,5 +1,5 @@
-/* Interface art at twice the size: Camp menu icons, window frames, button and cursor pictures, taken
-   from Second Evolution's (data/uiart.bin, made by tools/make_ui_art.py). The game keeps them in
+/* Interface art at twice the size: Camp menu icons, window frames, button and cursor pictures
+   (data/uiart.bin, made by tools/make_ui_art.py). The game keeps them in
    256x256 textures of 4 bits a pixel, draws those with several palettes, and puts other things into
    the same memory. So they are known by their content, in squares of 8x8 pixels: a square that is
    exactly as in the sheet becomes the larger drawing, any other is only doubled. The result stays

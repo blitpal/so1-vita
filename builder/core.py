@@ -246,7 +246,7 @@ class Builder:
     def find_art(self):
         """Copies the art that can be used into the work folder. Returns the sets of pictures among it."""
         shutil.rmtree(self.w('art'), ignore_errors=True)
-        for s in self.info['sets'] + ['ui_2x']: shutil.rmtree(self.w('portraits', s), ignore_errors=True)
+        for s in self.info['sets'] + ['ui_2x']: shutil.rmtree(self.w('art2x', s), ignore_errors=True)
         for p in ('assets/psp', 'assets/psp_2x'): self.fresh(p)
         for p in ('assets/launchicon.png', 'portraits.bin', 'uiart.bin'):
             if os.path.exists(self.w(p)): os.remove(self.w(p))
@@ -261,7 +261,7 @@ class Builder:
                     if m.filename.lower().endswith(('.png', 'portraits.bin', 'uiart.bin')): z.extract(m, art)
             if not os.path.isdir(art): raise BuildError('There are no pictures in this .zip file.')
         tops = [art] + [e.path for e in os.scandir(art) if e.is_dir()]
-        roots = tops + [os.path.join(t, n) for t in tops for n in ('portraits', 'assets', os.path.join('assets', 'psp'))]
+        roots = tops + [os.path.join(t, n) for t in tops for n in ('art2x', 'portraits', 'assets', os.path.join('assets', 'psp'))]
         def look(*rel): return next((p for p in (os.path.join(r, *rel) for r in roots) if os.path.exists(p)), None)
         def take(src, *dst):
             os.makedirs(os.path.dirname(self.w(*dst)), exist_ok=True); shutil.copyfile(src, self.w(*dst))
@@ -269,12 +269,12 @@ class Builder:
         sets, used = [], []
         for s in self.info['sets']:
             import csv
-            with open(self.w('portraits', s + '_sources.csv'), newline='') as f: files = [r['file'] for r in csv.DictReader(f)]
+            with open(self.w('art2x', s + '_sources.csv'), newline='') as f: files = [r['file'] for r in csv.DictReader(f)]
             have = {f: look(*f.split('/')) for f in files}
             missing = [f for f, p in have.items() if not p]
             if len(missing) == len(files): continue
             if missing: self.log('Art: %s left out, %d of %d pictures are missing (first: %s)' % (s, len(missing), len(files), missing[0])); continue
-            for f, p in have.items(): take(p, 'portraits', *f.split('/'))
+            for f, p in have.items(): take(p, 'art2x', *f.split('/'))
             sets.append(s); used.append('%s (%d pictures)' % (s, len(files)))
         ui = look('ui_2x')
         if ui:
@@ -282,10 +282,10 @@ class Builder:
             missing = [n for n in names if not os.path.exists(os.path.join(ui, n))]
             if missing: self.log('Art: ui_2x left out, missing: ' + ', '.join(missing))
             else:
-                for n in names: take(os.path.join(ui, n), 'portraits', 'ui_2x', n)
-                os.makedirs(self.w('portraits', 'ui_2x', 'pictures')); pics = os.path.join(ui, 'pictures')
+                for n in names: take(os.path.join(ui, n), 'art2x', 'ui_2x', n)
+                os.makedirs(self.w('art2x', 'ui_2x', 'pictures')); pics = os.path.join(ui, 'pictures')
                 for n in os.listdir(pics) if os.path.isdir(pics) else []:
-                    if n.endswith('.png'): take(os.path.join(pics, n), 'portraits', 'ui_2x', 'pictures', n)
+                    if n.endswith('.png'): take(os.path.join(pics, n), 'art2x', 'ui_2x', 'pictures', n)
                 used.append('ui_2x')
         for name, magic, made in ('portraits.bin', b'SOP4', bool(sets)), ('uiart.bin', b'SOU1', 'ui_2x' in used):
             p = None if made else look(name)
@@ -416,7 +416,7 @@ class Builder:
             work = [self.get_toolchain, lambda: self.recompile(boot), lambda: tool('icons', 'tools/make_art.py', os.path.abspath(self.iso_path), str(pack))]
             if sets: work.append(lambda: tool('portraits', 'tools/make_portraits.py', 'portraits.bin', ','.join(sets)))
             else: self.step('portraits', 1)
-            if os.path.isdir(self.w('portraits', 'ui_2x')): work.append(lambda: tool('ui', 'tools/make_ui_art.py', 'uiart.bin'))
+            if os.path.isdir(self.w('art2x', 'ui_2x')): work.append(lambda: tool('ui', 'tools/make_ui_art.py', 'uiart.bin'))
             else: self.step('ui', 1)
             if self.files: work.append(lambda: self.game_files(boot))
             self.pool(len(work), work)

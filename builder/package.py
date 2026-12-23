@@ -67,7 +67,7 @@ def main():
     assert set(later) == {'runtime/hle.c', 'runtime/hooks.c'}, later
     assert len({os.path.basename(s) for s in lists['sources']}) == len(lists['sources'])
     tracked = run(['git', 'ls-files', '-z']).split('\0')
-    sources = [f for f in tracked if re.fullmatch(r'recomp/[^/]+\.(py|txt)|runtime/[^/]+\.h|tools/(make_art|make_portraits|make_ui_art|vita_gap)\.py|portraits/[^/]+\.csv|assets/sce_sys/livearea/contents/version_box\.png', f)]
+    sources = [f for f in tracked if re.fullmatch(r'recomp/[^/]+\.(py|txt)|runtime/[^/]+\.h|tools/(make_art|make_portraits|make_ui_art|vita_gap)\.py|art2x/[^/]+\.csv|assets/sce_sys/livearea/contents/version_box\.png', f)]
     for f in sources + later: copy(os.path.join(ROOT, f), t('src', f))
     copy(os.path.join(ROOT, 'build/vita/template.xml'), t('src/template.xml'))
     for f in 'app.py', 'core.py': copy(os.path.join(ROOT, 'builder', f), t('app', f))

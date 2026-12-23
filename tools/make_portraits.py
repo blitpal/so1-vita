@@ -7,8 +7,8 @@ Example: python tools/make_portraits.py data/portraits.bin items_2x_sharp,title_
 `make vita` runs it with the sets in the Makefile's PORTRAITS. Needs Pillow.
 
 Reads, for each set:
-  portraits/<set>_sources.csv      one line a picture. Columns:
-    file                                 the PNG, below portraits/
+  art2x/<set>_sources.csv          one line a picture. Columns:
+    file                                 the PNG, below art2x/
     md5_palette_and_pixels_of_original   how the game's picture is recognised
     original_width, original_height      256 if left out; the PNG must be exactly twice that size
     archive_sector                       where its file starts in so1pack.bin; 0 or left out: inside event files
@@ -52,11 +52,11 @@ def qoi(px):
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'data', 'portraits.bin')
     name = sys.argv[2] if len(sys.argv) > 2 else 'dialogue_2x_sharp'
-    rows = [r for n in name.split(',') for r in csv.DictReader(open(os.path.join(ROOT, 'portraits', n + '_sources.csv')))]
+    rows = [r for n in name.split(',') for r in csv.DictReader(open(os.path.join(ROOT, 'art2x', n + '_sources.csv')))]
     head, body = b'', b''
     base = 8 + 36 * len(rows)
     for r in rows:
-        im = Image.open(os.path.join(ROOT, 'portraits', r['file'])).convert('RGBA')
+        im = Image.open(os.path.join(ROOT, 'art2x', r['file'])).convert('RGBA')
         w, h = int(r.get('original_width') or 256), int(r.get('original_height') or 256)
         assert im.size == (2 * w, 2 * h), r['file']
         raw = im.tobytes()
