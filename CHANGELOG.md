@@ -5,6 +5,11 @@ the numbers [Semantic Versioning](https://semver.org/); see [docs/BUILDING.md](d
 
 ## [Unreleased]
 
+### Added
+
+- Builder app for Windows: makes the vpk and the files for the memory card from your disc image, with optional
+  higher-resolution art. It downloads the compiler by itself the first time.
+
 ## [1.0.0] - 2026-12-22
 
 First version.

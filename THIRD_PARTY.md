@@ -26,6 +26,11 @@ PPSSPP Project), as noted in the files:
 PPSSPP's licence allows version 2 or later, and the LGPL-3.0 shaders can be combined with GPL version 3 but not with
 version 2 alone. Version 3 or later satisfies both.
 
+## In the builder app's download
+
+The zip in a release also has Python (with Tcl/Tk, OpenSSL and the other libraries that come with it) and Pillow, and
+its launcher has parts of the MinGW-w64 and GCC runtimes. Their licences are in its `licences/` and `python/` folders.
+
 ## Tools, not included
 
 [VitaSDK](https://vitasdk.org/), GCC or Clang (on Windows from MSYS2), Python and Pillow. `tools/make_title_text.py` draws with the Yu Gothic

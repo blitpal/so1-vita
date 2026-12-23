@@ -4,9 +4,9 @@ The PSP game *Star Ocean: First Departure* (USA, ULUS10374) running natively on 
 to 60 fps. The game's executable is statically recompiled to C on your own computer, and a hand-written runtime
 stands in for the PSP's kernel, GPU, audio and dialogs. It is not an emulator.
 
-> **This repository contains no game files, and there is no ready-made download.** You need your own copy of the
-> USA version, and you build the package yourself. Please don't ask for, link to or share game files or built
-> packages here.
+> **This repository and its releases contain no game files and no ready-made Vita package.** You need your own copy of
+> the USA version, and you make the package on your own computer: with the builder app for Windows, or from the source.
+> Please don't ask for, link to or share game files or built packages here.
 
 ## What it does
 
@@ -22,9 +22,24 @@ stands in for the PSP's kernel, GPU, audio and dialogs. It is not an emulator.
 - Your own copy of the game, USA version (ULUS10374). Other versions will not work: patches and replaced
   functions are tied to addresses in this executable.
 - A Vita that runs homebrew, with about 1.1 GB free, or Vita3K.
-- To build: Windows (with MSYS2), Linux or macOS, with VitaSDK and Python 3. See [docs/BUILDING.md](docs/BUILDING.md).
+- For the builder app: 64-bit Windows 10 or 11, your disc image as a plain `.iso`, and the internet for the first build.
+- To build from the source: Windows (with MSYS2), Linux or macOS, with VitaSDK and Python 3. See
+  [docs/BUILDING.md](docs/BUILDING.md).
 
-## Build and install, in short
+## With the builder app (Windows)
+
+1. Download `SO1-Vita-Builder-<version>-windows.zip` from the [releases](https://github.com/blitpal/so1-vita/releases)
+   and unpack all of it to a folder.
+2. Start `SO1 Vita Builder.exe`, choose your disc image and, if you have any, a folder or `.zip` with
+   [higher-resolution art](docs/BUILDING.md#higher-resolution-art-optional). The app checks that the disc image is an
+   exact copy of the USA disc.
+3. Press **Build**. It takes a few minutes. The first time, the app downloads the compiler, [VitaSDK](https://vitasdk.org/),
+   from its official page on GitHub (105 MB) and checks it; nothing has to be installed.
+4. Copy the folder `so1` to `ux0:data/` on the Vita, then install `so1.vpk`, for example with VitaShell.
+
+The app is not signed, so Windows may warn about it the first time.
+
+## From the source, in short
 
 ```sh
 # on Linux and macOS: python3
@@ -42,6 +57,7 @@ Copy `BOOT.BIN`, `so1pack.bin` and `movie/` to `ux0:data/so1/`, then install the
 
 - [docs/BUILDING.md](docs/BUILDING.md): tools, files, build, install, settings, testing
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the recompiler and the runtime work
+- [builder/](builder): the builder app
 - [CHANGELOG.md](CHANGELOG.md): what changed in each version
 - [THIRD_PARTY.md](THIRD_PARTY.md): code from other projects and its licences
 

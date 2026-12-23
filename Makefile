@@ -64,12 +64,15 @@ VITA_RB := $(if $(VITA_SOFT),runtime/rb_soft.c,runtime/rb_gxm.c)
 BV ?= vita
 VITA_OBJ := $(patsubst %.c,build/$(BV)/%.o,$(GEN) $(RT) $(VITA_RB) runtime/host_vita.c) $(patsubst %.cpp,build/$(BV)/%.o,$(AT3))
 VCXX := $(VITASDK)/bin/arm-vita-eabi-g++
+VCPU := -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard
+VCFLAGS := $(CFLAGS_COMMON) -O2 $(VCPU)
+VCXXFLAGS := $(AT3FLAGS) -include third_party/at3_shim/vita_once.h $(VCPU)
 build/$(BV)/%.o: %.cpp
 	@mkdir -p $(dir $@)
-	$(VCXX) $(AT3FLAGS) -include third_party/at3_shim/vita_once.h -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard $(VFLAGS) -c $< -o $@
+	$(VCXX) $(VCXXFLAGS) $(VFLAGS) -c $< -o $@
 build/$(BV)/%.o: %.c runtime/cpu.h runtime/runtime.h runtime/gpu.h
 	@mkdir -p $(dir $@)
-	$(VCC) $(CFLAGS_COMMON) -O2 -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard $(VFLAGS) -c $< -o $@
+	$(VCC) $(VCFLAGS) $(VFLAGS) -c $< -o $@
 build/$(BV)/runtime/main.o: build/version.h
 VITA_LIBS := -lpthread -lm -lSceAudio_stub -lSceCtrl_stub -lScePower_stub -lSceIofilemgr_stub -lSceDisplay_stub \
              -lSceSysmem_stub -lSceGxm_stub -lSceAppUtil_stub -lSceCommonDialog_stub -lSceVideodec_stub -lSceSysmodule_stub
@@ -85,10 +88,13 @@ build/$(BV)/so1.elf: $(VITA_OBJ)
 	  $(VCXX) -Wl,-q $^ build/$(BV)/pad.o -o $@ $(VITA_LIBS); fi
 build/$(BV)/so1.velf: build/$(BV)/so1.elf
 	$(VITASDK)/bin/vita-elf-create $< $@
+FSELF := -c -at 0x0E
 build/$(BV)/eboot.bin: build/$(BV)/so1.velf
-	$(VITASDK)/bin/vita-make-fself -c -at 0x0E $< $@
+	$(VITASDK)/bin/vita-make-fself $(FSELF) $< $@
+SFO := -s TITLE_ID=SOFD00001 -s APP_VER=$(APP_VER) -d ATTRIBUTE2=12
+TITLE := Star Ocean First Departure
 build/$(BV)/param.sfo: VERSION
-	$(VITASDK)/bin/vita-mksfoex -s TITLE_ID=SOFD00001 -s APP_VER=$(APP_VER) -d ATTRIBUTE2=12 "Star Ocean First Departure" $@
+	$(VITASDK)/bin/vita-mksfoex $(SFO) "$(TITLE)" $@
 # icon, LiveArea, splash, save icon: made from the PSP artwork by tools/make_art.py (version_box.png is in the repository)
 ARTF = assets/saveicon.png $(addprefix assets/sce_sys/,icon0.png pic0.png $(addprefix livearea/contents/,bg.png startup.png version_box.png))
 ART = $(foreach f,$(ARTF),-a $(f)=$(patsubst assets/%,%,$(f))) -a build/$(BV)/template.xml=$(LAYOUT)
@@ -124,4 +130,19 @@ vita: build/vita/so1.vpk
 vitaprof:
 	$(MAKE) build/vitaprof/so1.vpk BV=vitaprof VFLAGS=-DSO1_PROF
 
-.PHONY: pc vita vitaprof FORCE
+# what builder/package.py needs to know to make the builder app do the same as `make vita`
+buildinfo: build/version.h build/vita/template.xml
+	@echo 'version=$(VERSION)'
+	@echo 'commit=$(COMMIT)'
+	@echo 'cflags=$(VCFLAGS)'
+	@echo 'cxxflags=$(VCXXFLAGS)'
+	@echo 'sources=$(RT) runtime/rb_gxm.c runtime/host_vita.c $(AT3)'
+	@echo 'libs=$(VITA_LIBS)'
+	@echo 'fself=$(FSELF)'
+	@echo 'sfo=$(SFO)'
+	@echo 'title=$(TITLE)'
+	@echo 'art=$(ARTF)'
+	@echo 'layout=$(LAYOUT)'
+	@echo 'sets=$(SETS)'
+
+.PHONY: pc vita vitaprof buildinfo FORCE

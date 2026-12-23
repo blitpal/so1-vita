@@ -1,6 +1,7 @@
 # Building and installing
 
-The commands are the same on Windows (in MSYS2), Linux and macOS.
+The commands are the same on Windows (in MSYS2), Linux and macOS. To only make the package, the builder app for Windows is
+easier: see the [README](../README.md#with-the-builder-app-windows).
 
 ## 1. Tools
 
@@ -98,13 +99,15 @@ To release:
 1. Set the new version in `VERSION`. In [CHANGELOG.md](../CHANGELOG.md), move the entries from "Unreleased" to a heading
    with the version and date.
 2. Commit, then tag that commit and push both: `git tag -a v1.2.3 -m "Version 1.2.3"`, `git push origin main v1.2.3`.
-3. A GitHub release made from the tag has the changelog entry as its text and the source only, never a vpk: that
-   contains the game.
+3. On Windows, make the builder app from that commit: `make vita`, then `python builder/package.py`, with a Python from
+   [python.org](https://www.python.org/) that has Pillow. Try the zip in `build/builder/` once.
+   After installing another VitaSDK, first change `VITASDK` in `builder/core.py` to that release: the script compares them.
+4. Make a GitHub release from the tag, with the changelog entry as its text and that zip attached. Never attach a vpk:
+   that contains the game.
 
 ## Higher-resolution art (optional)
 
 The port can replace the game's pictures with versions at twice the resolution (2x). They are the game's art, so none are included.
-If you make your own from your copy, keep them to yourself.
 
 - **Portraits, menu pictures, items, title:** `portraits/<set>_sources.csv` lists, for each picture, the file name
   under `portraits/`, the MD5 of the original (palette and pixels) and its size (256x256 if not given). Each PNG must be
@@ -115,6 +118,11 @@ If you make your own from your copy, keep them to yourself.
 - **Interface art:** `tools/make_ui_art.py` describes the files it expects in `portraits/ui_2x/`.
 
 Delete `data/portraits.bin` after changing a set.
+
+**For the builder app**, put the same folders (`dialogue_2x_sharp`, `ui_2x` and so on) in one folder or `.zip`, or
+choose this project's folder. Finished `portraits.bin` and `uiart.bin` files work too. A set with missing pictures is
+left out, and the app says so. It also takes `psp_2x/`, `launchicon.png` and `SAVEICON.PNG` for the icon and LiveArea
+(see `tools/make_art.py`).
 
 ## Settings and testing
 
