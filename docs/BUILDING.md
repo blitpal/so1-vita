@@ -78,9 +78,9 @@ game.** They are in `ux0:user/00/savedata/SOFD00001`.
 
 In Vita3K, install the vpk and put the same files in its `ux0/data/so1/`.
 
-## Larger pictures (optional)
+## Higher-resolution art (optional)
 
-The port can replace the game's pictures with ones of twice the size. They are the game's art, so none are included.
+The port can replace the game's pictures with versions at twice the resolution (2x). They are the game's art, so none are included.
 If you make your own from your copy, keep them to yourself.
 
 - **Portraits, menu pictures, items, title:** `portraits/<set>_sources.csv` lists, for each picture, the file name
@@ -120,7 +120,7 @@ settings in `ux0:data/so1/save/env.txt`, one `KEY=VALUE` a line; the log is in t
 | --- | --- |
 | `SO1_DUMP=n` | PC: writes every n-th frame |
 | `SO1_SCALE=n` | PC: size of the picture, 1 to 4 times the PSP's |
-| `SO1_PORTRAITS=0` | the game's own pictures and interface art even if larger ones are there |
+| `SO1_PORTRAITS=0` | the game's own pictures and interface art even if 2x versions are there |
 | `SO1_TEXDUMP=<dir>` | PC: writes every texture the game draws, once each, as raw `.tex` files (layout in `runtime/gpu.c`) |
 | `SO1_FILES=1` | PC: logs reads from the game's archive |
 
@@ -133,7 +133,7 @@ settings in `ux0:data/so1/save/env.txt`, one `KEY=VALUE` a line; the log is in t
 | `SO1_SDTEST=1` | tests saving and loading |
 | `SO1_SDFAIL=1` or `2` | pretends that the save folder can't be reached, or that writing fails |
 | `SO1_EARLYCHECK=1` | checks display lists that were started early |
-| `SO1_PORTRAITTEST=ms` or `-1` | PC: larger pictures arrive that late, or fail to load |
+| `SO1_PORTRAITTEST=ms` or `-1` | PC: 2x pictures arrive that late, or fail to load |
 
 More are explained in the code: `grep -rn 'getenv("SO1_' runtime`.
 

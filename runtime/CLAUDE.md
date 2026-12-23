@@ -23,8 +23,8 @@ Guest threads, the GPU and the platform layer are described below.
 - `gpu.c`: GE state, vertex and texture decoding, fixed-function transform/lighting/clipping. Hands
   triangles and sprites to a render backend (`gpu.h`): `rb_soft.c` (reference, PC) or `rb_gxm.c` (Vita GPU).
   Render targets are 2x the PSP resolution.
-- `portraits.c`: loads and substitutes the larger art. See `portraits/CLAUDE.md`.
-- `ui.c`: the larger interface art (icons, frames, buttons), from `uiart.bin`. The result is an 8-bit texture
+- `portraits.c`: loads and substitutes the 2x art. See `portraits/CLAUDE.md`.
+- `ui.c`: the 2x interface art (icons, frames, buttons), from `uiart.bin`. The result is an 8-bit texture
   with a palette (`TexEnt.idx`), so the game's own palettes and fades apply to it.
 
 ## Other

@@ -49,7 +49,7 @@ pixel art stays sharp; only the 3D ground is filtered.
 **Saves.** `savedata.c` implements the PSP save utility on the host's save data and dialogs. If the save folder can't be
 reached, the save goes to a rescue file, which is restored at the next start.
 
-**Larger pictures.** `portraits.c` and `ui.c` recognise the game's textures and draw larger ones. The archive is never
+**Higher-resolution art.** `portraits.c` and `ui.c` recognise the game's textures and draw 2x versions. The archive is never
 changed.
 
 **Hooks.** `hooks.c` holds hand-written replacements of two kinds. Some keep the game's speed the same at 60 fps: frame

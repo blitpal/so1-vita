@@ -10,7 +10,7 @@ Each folder has its own CLAUDE.md, loaded when you work in that folder:
 
 - `recomp/CLAUDE.md`: the recompiler, the text lists, regenerating `gen/`.
 - `runtime/CLAUDE.md`: kernel, system calls, GPU, platform layer.
-- `portraits/CLAUDE.md`: the larger art sets and their pack.
+- `portraits/CLAUDE.md`: the 2x art sets and their pack.
 - `tools/CLAUDE.md`: build helper scripts and assets.
 
 ## Build and run

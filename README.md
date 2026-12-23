@@ -15,7 +15,7 @@ stands in for the PSP's kernel, GPU, audio and dialogs. It is not an emulator.
 - Right stick turns the world map camera.
 - Saves go to the Vita's own save data, with the system dialogs.
 - Movies and voices through the Vita's video decoder and a built-in ATRAC3+ decoder.
-- Optional larger pictures, if you make your own (see [docs/BUILDING.md](docs/BUILDING.md#larger-pictures-optional)).
+- Optional higher-resolution art, if you make your own (see [docs/BUILDING.md](docs/BUILDING.md#higher-resolution-art-optional)).
 
 Developed and tested by one person on one Vita, and in Vita3K. The PC build is a development tool without a window.
 
