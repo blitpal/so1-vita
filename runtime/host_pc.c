@@ -11,6 +11,7 @@
 static char data_dir[512] = "data";
 static char save_dir[512] = "save";
 static int dump_every;
+void host_mkdir(const char *path);             /* host_pc_dir.cpp */
 
 #ifdef _WIN32
 static LONG WINAPI crash_filter(EXCEPTION_POINTERS *e) {
@@ -30,11 +31,7 @@ void host_init(int argc, char **argv) {
     /* further arguments: SO1_xxx=value settings (same as environment variables) */
     for (int i = 3; i < argc; i++) if (strchr(argv[i], '=')) putenv(argv[i]);
     if (getenv("SO1_DUMP")) dump_every = atoi(getenv("SO1_DUMP"));
-#ifdef _WIN32
-    CreateDirectoryA(save_dir, NULL);
-#else
-    mkdir(save_dir, 0755);
-#endif
+    host_mkdir(save_dir);
 }
 
 const char *host_data_dir(void) { return data_dir; }
@@ -47,12 +44,9 @@ uint64_t host_time_us(void) {
 }
 
 void host_sleep_us(uint64_t us) {
-#ifdef _WIN32
-    Sleep((DWORD)((us + 999) / 1000));
-#else
-    struct timespec ts = { (time_t)(us / 1000000), (long)(us % 1000000) * 1000 };
+    const uint64_t ms = (us + 999) / 1000;     /* whole ones: on Windows nanosleep() does not wait at all for less */
+    struct timespec ts = { (time_t)(ms / 1000), (long)(ms % 1000) * 1000000 };
     nanosleep(&ts, NULL);
-#endif
 }
 
 uint32_t host_buttons(void) {
@@ -126,7 +120,7 @@ void host_present_rgba(const uint32_t *px, int pitch, int w, int h) {
 }
 
 /* ---- audio output -------------------------------------------------------------------
-   SO1_AUDIO=1 plays through the default Windows device (waveOut); otherwise a clock
+   SO1_AUDIO=1 plays through the default device on Windows (waveOut); otherwise a clock
    drains the mixer at 44.1 kHz. SO1_WAV=file records the mixed output. */
 void audio_mix(int16_t *out, int frames);
 #include <pthread.h>
@@ -201,14 +195,14 @@ void host_audio_start(void) {
 #include <sys/stat.h>
 const char *host_sd_root(void) {
     static char root[600];
-    if (!root[0]) { snprintf(root, sizeof root, "%s/SAVEDATA", save_dir); mkdir(root); }
+    if (!root[0]) { snprintf(root, sizeof root, "%s/SAVEDATA", save_dir); host_mkdir(root); }
     return root;
 }
 int host_sd_commit(int slot, const char *dir, const SdFile *files, int nfiles, const SdMeta *meta) {
     (void)slot;
     char path[800];
     snprintf(path, sizeof path, "%s/%s", host_sd_root(), dir);
-    mkdir(path);
+    host_mkdir(path);
     for (int i = 0; i <= nfiles; i++) {
         const char *nm = i < nfiles ? files[i].name : "META.BIN";
         const void *d = i < nfiles ? files[i].data : meta;

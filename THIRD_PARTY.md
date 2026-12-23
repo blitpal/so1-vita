@@ -28,5 +28,5 @@ version 2 alone. Version 3 or later satisfies both.
 
 ## Tools, not included
 
-[VitaSDK](https://vitasdk.org/), MSYS2 with GCC, Python and Pillow. `tools/make_title_text.py` draws with the Yu Gothic
+[VitaSDK](https://vitasdk.org/), GCC or Clang (on Windows from MSYS2), Python and Pillow. `tools/make_title_text.py` draws with the Yu Gothic
 fonts installed with Windows.

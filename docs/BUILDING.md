@@ -1,20 +1,30 @@
 # Building and installing
 
-Built on Windows 11. The Makefile calls the `.exe` tools of MSYS2 and VitaSDK; Linux and macOS have not been tried.
+The commands are the same on Windows (in MSYS2), Linux and macOS.
 
 ## 1. Tools
 
-- [MSYS2](https://www.msys2.org/), with these packages (GCC is for the PC build):
-  `pacman -S make mingw-w64-x86_64-gcc mingw-w64-x86_64-python-pillow`
-- [VitaSDK](https://vitasdk.org/) in `/opt/vitasdk` inside MSYS2. For another place, set `VITASDK` or use `make vita VITASDK=<path>`
-- Python 3 as `python`, with Pillow, comes with the last package above. Only the picture scripts need Pillow, so another
-  Python that has it will do for those.
+[VitaSDK](https://vitasdk.org/) on every system, and these (the compiler is for the PC build, Pillow for the picture scripts):
 
-For a compiler elsewhere: `make pc PC_CC=<gcc> PC_CXX=<g++>`.
+| System | Install | Run the commands in |
+| --- | --- | --- |
+| Windows | [MSYS2](https://www.msys2.org/), then `pacman -S make mingw-w64-x86_64-gcc mingw-w64-x86_64-python-pillow` | the **MSYS2 MINGW64** shell |
+| Linux (Debian, Ubuntu) | `sudo apt install build-essential python3 python3-pil` | any shell |
+| macOS 10.15 or later | `xcode-select --install`, then `python3 -m pip install --user pillow` | Terminal |
 
-Run the commands below in the **MSYS2 MINGW64** shell, from the project folder. In other shells the compilers may stop
-with `Cannot create temporary file` or with no message at all: they need `TMP` and the mingw64 tools
-on the `PATH`.
+On Linux and macOS type `python3` where this guide says `python`. The Makefile does that itself.
+
+The Makefile looks for VitaSDK in `/opt/vitasdk` and `/usr/local/vitasdk` (on Windows: inside MSYS2). To use something else,
+set these in the environment or after `make`:
+
+| Setting | Default |
+| --- | --- |
+| `VITASDK=<folder>` | the two places above |
+| `PC_CC=<compiler>`, `PC_CXX=<compiler>` | `gcc`, `g++` (on macOS these are Clang) |
+| `PYTHON=<python>` | `python` on Windows, `python3` elsewhere |
+
+Run everything from the project folder. In other Windows shells, such as Git Bash, the compilers may stop with
+`Cannot create temporary file` or with no message at all: they need `TMP` and the mingw64 tools on the `PATH`.
 
 ## 2. Files from your own disc
 
@@ -28,7 +38,7 @@ From your copy of the USA version (ULUS10374):
 | `PSP_GAME/ICON0.PNG`, `PSP_GAME/PIC1.PNG` | `assets/psp/` |
 
 `BOOT.BIN` must be the decrypted executable: 2,223,700 bytes, starting with `7F 45 4C 46` (ELF). `EBOOT.BIN` is the
-encrypted one and does not work. Check it with `sha256sum data/BOOT.BIN`:
+encrypted one and does not work. Check it with `sha256sum data/BOOT.BIN` (macOS: `shasum -a 256 data/BOOT.BIN`):
 
 ```
 db28d7fc418155a083e4166965afd93b7bd4d99ce67948587c773323f0e79979
@@ -53,7 +63,7 @@ The first writes the C code to `gen/`, which takes about a minute. Run it again 
 | `make vita` | `build/vita/so1.vpk` |
 | `make vita VITA_SOFT=1` | the same with the software renderer: slow, for comparing pictures. Delete `build/vita` when switching |
 | `make vitaprof` | `build/vitaprof/so1.vpk`: also logs the busiest game functions every 10 s |
-| `make pc` | `build/pc/so1.exe`: development build with memory checks, no window |
+| `make pc` | `build/pc/so1` (`so1.exe` on Windows): development build with memory checks, no window |
 
 A full build takes several minutes or more; `-j4` helps. Messages that there is no `portraits.bin` or `uiart.bin` are
 normal: the game then shows its own pictures.
@@ -78,7 +88,7 @@ If you make your own from your copy, keep them to yourself.
   exactly twice that size. `SO1_TEXDUMP=<dir>` on PC writes the textures the game draws. To use only some sets:
   `make vita PORTRAITS=items_2x_sharp`. A set needs every picture in its list.
 - **Title words:** `python tools/make_title_text.py` draws them (needs `data/so1pack.bin` and Windows' Yu Gothic
-  fonts). To use only these: `make vita PORTRAITS=title_text_2x`.
+  fonts; on Linux and macOS give the folder with copies of `YuGothB.ttc` and `YuGothM.ttc`). To use only these: `make vita PORTRAITS=title_text_2x`.
 - **Interface art:** `tools/make_ui_art.py` describes the files it expects in `portraits/ui_2x/`.
 
 Delete `data/portraits.bin` after changing a set.
@@ -88,7 +98,7 @@ Delete `data/portraits.bin` after changing a set.
 There are no unit tests: run the game with scripted input and read `log.txt`.
 
 ```sh
-build/pc/so1.exe data save SO1_NOMOVIE=1 SO1_DUMP=60
+build/pc/so1 data save SO1_NOMOVIE=1 SO1_DUMP=60
 ```
 
 The arguments are the data folder, the save folder (log and frame dumps go there too) and any settings. On the Vita, put

@@ -17,12 +17,14 @@ Each folder has its own CLAUDE.md, loaded when you work in that folder:
 
 Full guide, all settings and the disc files: `docs/BUILDING.md`. Keep new settings there, not here.
 
-- Shell: MSYS2 MINGW64. From Git Bash the compilers fail without `TMP` and `mingw64/bin` on the `PATH`.
-- `make pc` -> `build/pc/so1.exe` (dev build with memory checks, software renderer, no window).
+- The build must work on Windows, Linux and macOS: generic calls, as few `#ifdef`s as possible; the Makefile keeps its
+  system differences in one block at the top and uses only what make 3.81 (macOS) knows.
+- Shell on Windows: MSYS2 MINGW64. From Git Bash the compilers fail without `TMP` and `mingw64/bin` on the `PATH`.
+- `make pc` -> `build/pc/so1` (`.exe` on Windows; dev build with memory checks, software renderer, no window).
 - `make vita` -> `build/vita/so1.vpk`. `make vitaprof` -> `build/vitaprof/so1.vpk`, which logs the hottest guest
   functions; on the card it is `so1_prof.vpk`.
 - After any change in `recomp/`, regenerate `gen/` (see `recomp/CLAUDE.md`). Never edit `gen/` by hand.
-- PC: `build/pc/so1.exe <data dir> <save dir> [SO1_X=value ...]`. Vita: `ux0:data/so1/save/env.txt`, `KEY=VALUE` a line.
+- PC: `build/pc/so1 <data dir> <save dir> [SO1_X=value ...]`. Vita: `ux0:data/so1/save/env.txt`, `KEY=VALUE` a line.
 - No unit tests: run with scripted input (`SO1_INPUT`, `SO1_NOMOVIE=1`, `SO1_DUMP=n`) and read `log.txt` in the save dir.
 - Saves are the system save data; the system deletes them with the game: never advise uninstalling.
 

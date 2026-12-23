@@ -1,8 +1,10 @@
 """Draws the words of the title screen at twice their size, as the picture set title_text_2x.
 
-Usage:   python tools/make_title_text.py
-Takes no parameters. Afterwards delete data/portraits.bin, so that `make vita` packs it again.
-Needs Windows with its Yu Gothic fonts (YuGothB.ttc, YuGothM.ttc) and Pillow.
+Usage:   python tools/make_title_text.py [FONTS]
+  FONTS  folder with YuGothB.ttc and YuGothM.ttc, the Yu Gothic fonts of Windows; default: Windows' own font folder.
+         Required on Linux and macOS, with copies of those two files
+Example: python3 tools/make_title_text.py ~/fonts
+Afterwards delete data/portraits.bin, so that `make vita` packs it again. Needs Pillow.
 
 Reads:   data/so1pack.bin                      only archive file 5056, to recognise the originals
 Writes:  portraits/title_text_2x/*.png
@@ -11,11 +13,12 @@ Writes:  portraits/title_text_2x/*.png
 The lettering is that of the English Second Evolution (Yu Gothic Bold, white with a dark outline; copyright lines in
 Yu Gothic Medium), and of its size: measured on its title screen (New Game 127 pixels wide, Movie Gallery 159).
 The originals are 16-colour pictures, each a 64-byte palette and then the pixels."""
-import csv, hashlib, os
+import csv, hashlib, os, sys
 from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SECTOR, SIZE = 226025, 2572288
-FONTS = os.path.join(os.environ['WINDIR'], 'Fonts', '')
+FONTS = os.path.join(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.environ.get('WINDIR', ''), 'Fonts'), '')
+if not os.path.exists(FONTS + 'YuGothB.ttc'): sys.exit('no YuGothB.ttc in %s: give the folder that has it' % FONTS)
 # file, offset of the palette, size of the original, text, left edge and baseline at twice the size
 WORDS = [('new_game', 0x8210, 'New Game', 3, 23), ('continue', 0x8650, 'Continue', 2, 23),
          ('movie_gallery', 0x8A90, 'Movie Gallery', 3, 23), ('voice_gallery', 0x8ED0, 'Voice Gallery', 2, 23)]

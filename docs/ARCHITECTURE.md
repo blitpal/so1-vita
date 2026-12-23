@@ -9,7 +9,7 @@ flowchart LR
     runtime["runtime/<br>PSP replacement"] --> cc
     third["third_party/<br>ATRAC3+, shaders"] --> cc
     cc --> vita["so1.vpk<br>(Vita)"]
-    cc --> pc["so1.exe<br>(PC, development)"]
+    cc --> pc["so1<br>(PC, development)"]
 ```
 
 ## Recompiler (`recomp/`)

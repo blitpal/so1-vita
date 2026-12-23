@@ -1,37 +1,51 @@
 # Star Ocean: First Departure, recompiled.
-#   make pc     -> build/pc/so1.exe   (development build, needs MSYS2 mingw64 gcc)
+#   make pc     -> build/pc/so1       (development build, so1.exe on Windows; needs GCC or Clang)
 #   make vita   -> build/vita/so1.vpk (needs VitaSDK)
+# For Windows (MSYS2 MINGW64 shell), Linux and macOS (keep to what its make 3.81 knows).
 # The generated sources come from: python recomp/recomp.py <BOOT.BIN> gen
-GEN := $(wildcard gen/code_*.c) gen/table.c
+
+# everything that differs between the systems; on Windows uname says MINGW64_NT-..., MSYS_NT-...
+WINDOWS := $(findstring _NT,$(shell uname -s))
+ifneq ($(WINDOWS),)
+EXE := .exe
+PC_LIBS := -static -lpthread -lm -lwinmm
+PYTHON ?= python
+else
+PC_LIBS := -lpthread -lm
+PYTHON ?= python3
+endif
+
+GEN := $(sort $(wildcard gen/code_*.c)) gen/table.c
 RT  := runtime/main.c runtime/mem.c runtime/cpu_rt.c runtime/vfpu.c runtime/kernel.c \
        runtime/hle.c runtime/io.c runtime/ge.c runtime/gpu.c runtime/media.c runtime/audio.c runtime/savedata.c runtime/hooks.c runtime/portraits.c runtime/ui.c
 
-AT3 := $(wildcard third_party/at3_standalone/*.cpp) runtime/at3_bridge.cpp
-AT3FLAGS := -O2 -Ithird_party/at3_shim -Ithird_party/at3_standalone
+AT3 := $(sort $(wildcard third_party/at3_standalone/*.cpp)) runtime/at3_bridge.cpp
+# the standard is named because Apple's Clang starts from C++98
+AT3FLAGS := -std=gnu++17 -O2 -Ithird_party/at3_shim -Ithird_party/at3_standalone
 
 CFLAGS_COMMON := -Iruntime -Igen -std=gnu11 -fwrapv -fno-strict-aliasing -Wno-unused-label -Wno-unused-variable
 
-# paths inside MSYS2, wherever it is installed
-PC_CC ?= /mingw64/bin/gcc
-PC_OBJ := $(patsubst %.c,build/pc/%.o,$(GEN) $(RT) runtime/rb_soft.c runtime/host_pc.c) $(patsubst %.cpp,build/pc/%.o,$(AT3))
-PC_CXX ?= /mingw64/bin/g++
+PC_CC ?= gcc
+PC_OBJ := $(patsubst %.c,build/pc/%.o,$(GEN) $(RT) runtime/rb_soft.c runtime/host_pc.c) $(patsubst %.cpp,build/pc/%.o,$(AT3) runtime/host_pc_dir.cpp)
+PC_CXX ?= g++
 build/pc/%.o: %.cpp
 	@mkdir -p $(dir $@)
 	$(PC_CXX) $(AT3FLAGS) -c $< -o $@
 build/pc/%.o: %.c runtime/cpu.h runtime/runtime.h runtime/gpu.h
 	@mkdir -p $(dir $@)
 	$(PC_CC) $(CFLAGS_COMMON) -DSO1_TRACE -DSO1_WATCH -O1 -g -c $< -o $@
-build/pc/so1.exe: $(PC_OBJ)
-	$(PC_CXX) $^ -o $@ -static -lpthread -lm -lwinmm
-pc: build/pc/so1.exe
+build/pc/so1$(EXE): $(PC_OBJ)
+	$(PC_CXX) $^ -o $@ $(PC_LIBS)
+pc: build/pc/so1$(EXE)
 
-VITASDK ?= /opt/vitasdk
-VCC := $(VITASDK)/bin/arm-vita-eabi-gcc.exe
+# the usual places; set VITASDK for another
+VITASDK ?= $(firstword $(wildcard /opt/vitasdk /usr/local/vitasdk) /usr/local/vitasdk)
+VCC := $(VITASDK)/bin/arm-vita-eabi-gcc
 # GPU renderer on Vita; VITA_SOFT=1 builds the software renderer instead
 VITA_RB := $(if $(VITA_SOFT),runtime/rb_soft.c,runtime/rb_gxm.c)
 BV ?= vita
 VITA_OBJ := $(patsubst %.c,build/$(BV)/%.o,$(GEN) $(RT) $(VITA_RB) runtime/host_vita.c) $(patsubst %.cpp,build/$(BV)/%.o,$(AT3))
-VCXX := $(VITASDK)/bin/arm-vita-eabi-g++.exe
+VCXX := $(VITASDK)/bin/arm-vita-eabi-g++
 build/$(BV)/%.o: %.cpp
 	@mkdir -p $(dir $@)
 	$(VCXX) $(AT3FLAGS) -include third_party/at3_shim/vita_once.h -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard $(VFLAGS) -c $< -o $@
@@ -43,18 +57,19 @@ VITA_LIBS := -lpthread -lm -lSceAudio_stub -lSceCtrl_stub -lScePower_stub -lSceI
 # vita-elf-create crashes when the code segment ends right below the data segment:
 # tools/vita_gap.py measures the gap, and a too-narrow one gets a padding object
 build/$(BV)/so1.elf: $(VITA_OBJ)
+	@$(PYTHON) -c ""
 	$(VCXX) -Wl,-q $^ -o $@ $(VITA_LIBS)
-	@pad=$$(python tools/vita_gap.py $@); if [ "$$pad" != 0 ]; then \
+	@pad=$$($(PYTHON) tools/vita_gap.py $@); if [ "$$pad" != 0 ]; then \
 	  echo "padding code segment by $$pad bytes"; \
 	  echo "__attribute__((used)) const char so1_segment_pad[$$pad] = { 1 };" > build/$(BV)/pad.c; \
 	  $(VCC) -c build/$(BV)/pad.c -o build/$(BV)/pad.o && \
 	  $(VCXX) -Wl,-q $^ build/$(BV)/pad.o -o $@ $(VITA_LIBS); fi
 build/$(BV)/so1.velf: build/$(BV)/so1.elf
-	$(VITASDK)/bin/vita-elf-create.exe $< $@
+	$(VITASDK)/bin/vita-elf-create $< $@
 build/$(BV)/eboot.bin: build/$(BV)/so1.velf
-	$(VITASDK)/bin/vita-make-fself.exe -c -at 0x0E $< $@
+	$(VITASDK)/bin/vita-make-fself -c -at 0x0E $< $@
 build/$(BV)/param.sfo:
-	$(VITASDK)/bin/vita-mksfoex.exe -s TITLE_ID=SOFD00001 -d ATTRIBUTE2=12 "Star Ocean First Departure" $@
+	$(VITASDK)/bin/vita-mksfoex -s TITLE_ID=SOFD00001 -d ATTRIBUTE2=12 "Star Ocean First Departure" $@
 # icon, LiveArea, splash, save icon: made from the PSP artwork by tools/make_art.py
 ARTF = assets/saveicon.png $(addprefix assets/sce_sys/,icon0.png pic0.png $(addprefix livearea/contents/,bg.png startup.png template.xml))
 ART = $(foreach f,$(ARTF),-a $(f)=$(patsubst assets/%,%,$(f)))
@@ -72,12 +87,12 @@ PACKARGS = $(foreach p,$(PACKS),-a $(p)=$(notdir $(p)))
 build/$(BV)/so1.vpk: build/$(BV)/eboot.bin build/$(BV)/param.sfo $(ARTF) $(PACKS)
 	$(if $(NOSETS),@echo "no portraits.bin in the vpk: no pictures for $(NOSETS)")
 	$(if $(filter data/uiart.bin,$(PACKS)),,@echo "no uiart.bin in the vpk: no pictures in portraits/ui_2x")
-	$(VITASDK)/bin/vita-pack-vpk.exe -s build/$(BV)/param.sfo -b build/$(BV)/eboot.bin $(ART) $(PACKARGS) $@
+	$(VITASDK)/bin/vita-pack-vpk -s build/$(BV)/param.sfo -b build/$(BV)/eboot.bin $(ART) $(PACKARGS) $@
 data/portraits.bin: tools/make_portraits.py $(patsubst %,portraits/%_sources.csv,$(SETS))
-	python tools/make_portraits.py $@ $(PORTRAITS)
+	$(PYTHON) tools/make_portraits.py $@ $(PORTRAITS)
 # interface art (Camp icons, frames, buttons) at twice the size
 data/uiart.bin: tools/make_ui_art.py $(wildcard portraits/ui_2x/*.png portraits/ui_2x/pictures/*.png)
-	python tools/make_ui_art.py $@
+	$(PYTHON) tools/make_ui_art.py $@
 vita: build/vita/so1.vpk
 
 # profiling build for a real Vita: same game, plus a sampler that logs the hottest guest

@@ -24,11 +24,12 @@ Developed and tested by one person on one Vita, and in Vita3K. The PC build is a
 - Your own copy of the game, USA version (ULUS10374). Other versions will not work: patches and replaced
   functions are tied to addresses in this executable.
 - A Vita that runs homebrew, with about 1.1 GB free, or Vita3K.
-- Windows with MSYS2, VitaSDK and Python 3 to build. See [docs/BUILDING.md](docs/BUILDING.md).
+- To build: Windows (with MSYS2), Linux or macOS, with VitaSDK and Python 3. See [docs/BUILDING.md](docs/BUILDING.md).
 
 ## Build and install, in short
 
 ```sh
+# on Linux and macOS: python3
 python recomp/recomp.py data/BOOT.BIN gen   # your BOOT.BIN -> C
 python tools/make_art.py                    # icon and LiveArea from your disc's pictures
 make vita                                   # -> build/vita/so1.vpk
