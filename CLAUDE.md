@@ -28,7 +28,7 @@ Full guide, all settings and the disc files: `docs/BUILDING.md`. Keep new settin
 - PC: `build/pc/so1 <data dir> <save dir> [SO1_X=value ...]`. Vita: `ux0:data/so1/save/env.txt`, `KEY=VALUE` a line.
 - No unit tests: run with scripted input (`SO1_INPUT`, `SO1_NOMOVIE=1`, `SO1_DUMP=n`) and read `log.txt` in the save dir.
 - Version: the file `VERSION` only (the Makefile passes it on). Changes a user notices go under "Unreleased" in
-  `CHANGELOG.md`. Releasing: `docs/BUILDING.md`.
+  `CHANGELOG.md`. Releasing: `builder/CLAUDE.md`.
 - Saves are the system save data; the system deletes them with the game: never advise uninstalling.
 
 ## Rules

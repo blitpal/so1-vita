@@ -1,7 +1,7 @@
 # Changelog
 
 What changed for people who build and play. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-the numbers [Semantic Versioning](https://semver.org/); see [docs/BUILDING.md](docs/BUILDING.md#versions-and-releases).
+the numbers [Semantic Versioning](https://semver.org/); see [docs/BUILDING.md](docs/BUILDING.md#versions).
 
 ## [Unreleased]
 

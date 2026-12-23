@@ -66,6 +66,22 @@ The first writes the C code to `gen/`, which takes about a minute. Run it again 
 A full build takes several minutes or more; `-j4` helps. Messages that there is no `portraits.bin` or `uiart.bin` are
 normal: the game then shows its own pictures.
 
+### The builder app (optional)
+
+The Windows app that lets players make the vpk from their own disc image. You don't need it to build the game for yourself.
+It can only be built on Windows, after `make vita`:
+
+```sh
+python builder/package.py
+```
+
+Use a Python from [python.org](https://www.python.org/) with Pillow (`python -m pip install pillow`), not the one in MSYS2: it
+becomes part of the app. PowerShell or the Command Prompt will do. If MSYS2 is not in `C:/msys64`, add `--msys2 <folder>`.
+
+The result is `build/builder/SO1-Vita-Builder-<version>-windows.zip`, and the same as a folder to try out. It contains
+nothing from the game. The first run downloads VitaSDK (105 MB) to compare it with yours. If they differ, install the release named in
+`builder/core.py`, or change `VITASDK` there to yours.
+
 ## 5. Install on a Vita
 
 1. Copy `BOOT.BIN`, `so1pack.bin` and `movie/` to `ux0:data/so1/`.
@@ -76,7 +92,7 @@ game.** They are in `ux0:user/00/savedata/SOFD00001`.
 
 In Vita3K, install the vpk and put the same files in its `ux0/data/so1/`.
 
-## Versions and releases
+## Versions
 
 The version is in the file `VERSION`, as `MAJOR.MINOR.PATCH` ([Semantic Versioning](https://semver.org/)):
 
@@ -90,17 +106,6 @@ The Vita shows it as `XX.YY`: 1.2.3 is `01.23` there, so each part goes up to 9 
 The LiveArea shows the version too, with a link to the project page: the Makefile puts it in place of `@VERSION@` in
 `assets/sce_sys/livearea/contents/template.xml`. If you publish a fork, change the link there. The dark box behind the
 version is `version_box.png` in the same folder.
-
-To release:
-
-1. Set the new version in `VERSION`. In [CHANGELOG.md](../CHANGELOG.md), move the entries from "Unreleased" to a heading
-   with the version and date.
-2. Commit, then tag that commit and push both: `git tag -a v1.2.3 -m "Version 1.2.3"`, `git push origin main v1.2.3`.
-3. On Windows, make the builder app from that commit: `make vita`, then `python builder/package.py`, with a Python from
-   [python.org](https://www.python.org/) that has Pillow. Try the zip in `build/builder/` once.
-   After installing another VitaSDK, first change `VITASDK` in `builder/core.py` to that release: the script compares them.
-4. Make a GitHub release from the tag, with the changelog entry as its text and that zip attached. Never attach a vpk:
-   that contains the game.
 
 ## Higher-resolution art (optional)
 
