@@ -10,6 +10,7 @@
 
 # Art: everything stays out except the lists that say which picture replaces which
 /portraits/*
+!/portraits/CLAUDE.md
 !/portraits/dialogue_2x_sharp_sources.csv
 !/portraits/menu_2x_sharp_sources.csv
 !/portraits/title_2x_sharp_sources.csv
@@ -51,8 +52,7 @@ log_prev.txt
 env.txt
 
 # Private working notes
-AGENTS.md
-CLAUDE.md
+CLAUDE.local.md
 /notes/
 /.claude/
 .env
