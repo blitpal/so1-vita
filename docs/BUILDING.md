@@ -1,7 +1,7 @@
 # Building and installing
 
 The commands are written for Windows (in MSYS2), and should work the same on Linux and macOS. To only make the package, the builder app for Windows is
-easier: see the [README](../README.md#with-the-builder-app-windows).
+easier: see the [README](../README.md#install).
 
 ## 1. Tools
 
@@ -101,7 +101,7 @@ The version is in the file `VERSION`, as `MAJOR.MINOR.PATCH` ([Semantic Versioni
 - **MAJOR:** something the player has to act on, such as saves or data files that no longer work.
 
 The Vita shows it as `XX.YY`: 1.2.3 is `01.23` there, so each part goes up to 9 only. The first line of the log
-([`log.txt`](#the-log-logtxt)) has the version and the commit it was built from; please include that line in a bug report.
+([`log.txt`](#the-log-logtxt)) has the version and the commit it was built from.
 
 The LiveArea shows the version too, with a link to the project page. If you publish a fork, change the link in
 `assets/sce_sys/livearea/contents/template.xml`.

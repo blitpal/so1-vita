@@ -1,66 +1,67 @@
-# Star Ocean: First Departure for PS Vita (unofficial recompilation)
+# Star Ocean: First Departure for PS Vita
 
-The PSP game *Star Ocean: First Departure* (USA, ULUS10374) running natively on the PS Vita at 960x544 and up
-to 60 fps. The game's executable is statically recompiled to C on your own computer, and a hand-written runtime
-stands in for the PSP's kernel, GPU, audio and dialogs. It is not an emulator.
+The PSP game *Star Ocean: First Departure* running natively on the PS Vita, at 960x544 and up to 60 fps. No emulator: the game's program
+is translated to C and compiled for the Vita (static recompilation), all on your own computer.
 
-> **This repository and its releases contain no game files and no ready-made Vita package.** You need your own copy of
-> the USA version, and you make the package on your own computer: with the builder app for Windows, or from the source.
-> Please don't ask for, link to or share game files or built packages here.
+> **There are no game files here, and no ready-made Vita package.** You need your own copy of the game, and make the package from it
+> yourself. Please don't ask for, link to or share game files or finished packages here.
 
-## What it does
+## Features
 
-- Native 960x544 picture; world map and battles at 60 fps with game speed unchanged.
-- Pixel art stays sharp (no bilinear filter on 2D art and sprites).
-- Right stick turns the world map camera.
-- Saves go to the Vita's own save data, with the system dialogs.
-- Movies and voices through the Vita's video decoder and a built-in ATRAC3+ decoder.
-- Optional higher-resolution art, if you make your own (see [docs/BUILDING.md](docs/BUILDING.md#higher-resolution-art-optional)).
+- 60 fps instead of 30 on the world map and in battles, at normal game speed.
+- Native 960x544 picture, twice the PSP's resolution. Pixel art stays sharp, without a blur filter.
+- **Right stick** turns the camera on the world map.
+- **Press X** to skip a movie.
+- Saves are normal Vita saves, with the system's own dialogs.
+- Optional [higher-resolution art](docs/BUILDING.md#higher-resolution-art-optional), if you make your own.
 
-## What you need
+## Requirements
 
-- Your own copy of the game, USA version (ULUS10374). Other versions will not work: patches and replaced
-  functions are tied to addresses in this executable.
-- A Vita that runs homebrew, with about 1.1 GB free, or Vita3K.
-- For the builder app: 64-bit Windows 10 or 11, your disc image as a plain `.iso`, and the internet for the first build.
-- To build from the source: Windows with MSYS2, VitaSDK and Python 3. It should also build on Linux and macOS. See
-  [docs/BUILDING.md](docs/BUILDING.md).
+- *Star Ocean: First Departure*, **USA version (ULUS10374)**, as an unmodified, uncompressed `.iso`. Other versions and patched copies
+  don't work.
+- A Vita that runs homebrew, with about 1.1 GB free.
+- 64-bit Windows 10 or 11 for the builder app. Without it, you can [build from the source](docs/BUILDING.md), which should also work on
+  Linux and macOS.
 
-## With the builder app (Windows)
+## Install
 
-1. Download `SO1-Vita-Builder-<version>-windows.zip` from the [releases](https://github.com/blitpal/so1-vita/releases)
-   and unpack all of it to a folder.
-2. Start `SO1 Vita Builder.exe`, choose your disc image and, if you have any, a folder or `.zip` with
-   [higher-resolution art](docs/BUILDING.md#higher-resolution-art-optional). The app checks that the disc image is an
-   exact copy of the USA disc.
-3. Press **Build**. It takes a few minutes. The first time, the app downloads the compiler, [VitaSDK](https://vitasdk.org/),
-   from its official page on GitHub (105 MB) and checks it; nothing has to be installed.
-4. Copy the folder `so1` to `ux0:data/` on the Vita, then install `so1.vpk`, for example with VitaShell.
+1. Download `SO1-Vita-Builder-<version>-windows.zip` from the [releases](https://github.com/blitpal/so1-vita/releases) and unpack all of
+   it to a folder.
+2. Start `SO1 Vita Builder.exe`. It is not signed, so Windows may warn about it the first time.
+3. Choose your disc image and press **Build**. This takes a few minutes. The first time, the app also downloads the compiler,
+   [VitaSDK](https://vitasdk.org/) (105 MB); you don't have to install anything.
+4. Copy the folder `so1` to `ux0:data/` on the Vita.
+5. Copy `so1.vpk` to the Vita and install it, for example with VitaShell.
 
-The app is not signed, so Windows may warn about it the first time.
+To update, build with the new version of the app and install the new `so1.vpk` over the old one.
 
-## From the source, in short
+> **Don't uninstall the game to update it: that deletes your saves.**
 
-First put the [files from your disc](docs/BUILDING.md#2-files-from-your-own-disc) in `data/` and `assets/psp/`. Then:
+## Settings
 
-```sh
-# on Linux and macOS: python3
-python recomp/recomp.py data/BOOT.BIN gen   # your BOOT.BIN -> C
-python tools/make_art.py                    # icon and LiveArea from your disc's pictures
-make vita                                   # -> build/vita/so1.vpk
-```
+There is nothing you have to set. To change something, create the text file `ux0:data/so1/save/env.txt` with one setting per line, and
+restart the game. To undo it, remove the line.
 
-Copy `BOOT.BIN`, `so1pack.bin` and `movie/` to `ux0:data/so1/`, then install the vpk. The full steps are in
-[docs/BUILDING.md](docs/BUILDING.md).
+| Setting | Effect |
+| --- | --- |
+| `SO1_NOMOVIE=1` | Skips all movies |
+| `SO1_PORTRAITS=0` | Shows the original art, even if you added higher-resolution art |
 
-> **Uninstalling the game on the Vita deletes its saves.** To update, install the new vpk over the old one.
+The [build guide](docs/BUILDING.md#settings) lists the others, mostly for development.
+
+## Logs
+
+The logs are in `ux0:data/so1/save/`.
+
+- `log.txt`: version, technical messages and any errors. Each start begins a new one.
+- `log_prev.txt`: the log of the run before. After a crash, copy the logs before you start the game twice more.
 
 ## Documentation
 
-- [docs/BUILDING.md](docs/BUILDING.md): tools, files, build, install, settings, testing
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the recompiler and the runtime work
-- [CHANGELOG.md](CHANGELOG.md): what changed in each version
-- [THIRD_PARTY.md](THIRD_PARTY.md): code from other projects and its licences
+- [How it works](docs/ARCHITECTURE.md)
+- [Building it yourself](docs/BUILDING.md)
+- [Changelog](CHANGELOG.md)
+- [Third-party code](THIRD_PARTY.md)
 
 ## Legal
 
