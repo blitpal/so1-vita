@@ -1640,7 +1640,7 @@ const uint32_t *rb_display(uint32_t key, int stride, int psm, int *pitch) {
         if (rel && g_gpu_copy_at) { static char b[512]; int n = 0; for (const char *q = s + 1; *q && n < 490;) {
             n += snprintf(b + n, sizeof b - (size_t)n, "%u,", g_gpu_copy_at + (unsigned)atoi(q)); while (*q && *q != ',') q++; if (*q) q++; } s = b; }
         if (s && *s && *s != '+' && kernel_vcount() >= (uint32_t)atoi(s)) {
-            char p[96]; snprintf(p, sizeof p, "ux0:data/so1/save/shot_%05u.raw", (unsigned)atoi(s));
+            char p[96]; snprintf(p, sizeof p, "%s/shot_%05u.raw", host_save_dir(), (unsigned)atoi(s));
             sceGxmFinish(ctx);
             SceUID f = sceIoOpen(p, SCE_O_WRONLY | SCE_O_CREAT | SCE_O_TRUNC, 0666);
             if (f >= 0) { static uint32_t *cp; if (!cp) cp = (uint32_t *)malloc(DW * DH * 4); int wr = 0; if (cp) { memcpy(cp, g_disp[nb], DW * DH * 4); wr = sceIoWrite(f, cp, DW * DH * 4); } LOG("shot %s: %d bytes\n", p, wr); sceIoClose(f); }

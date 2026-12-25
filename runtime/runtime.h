@@ -55,7 +55,7 @@ static inline char *gstr(uint32_t a) { return a ? (char *)MEMP(a) : NULL; }
 
 /* ---- host ----------------------------------------------------------------------- */
 const char *host_data_dir(void);     /* folder with BOOT.BIN, so1pack.bin, movie/ */
-const char *host_save_dir(void);
+const char *host_save_dir(void);     /* log, rescued saves; PC: also the saves. Vita: the same as host_data_dir() */
 uint64_t host_time_us(void);         /* monotonic */
 void host_sleep_us(uint64_t us);
 uint32_t host_buttons(void);         /* PSP button mask */

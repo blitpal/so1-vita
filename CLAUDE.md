@@ -25,7 +25,7 @@ Full guide, all settings and the disc files: `docs/BUILDING.md`. Keep new settin
 - `make vita` -> `build/vita/so1.vpk`. `make vitaprof` -> `build/vitaprof/so1.vpk`, which logs the hottest guest
   functions; on the card it is `so1_prof.vpk`.
 - After any change in `recomp/`, regenerate `gen/` (see `recomp/CLAUDE.md`). Never edit `gen/` by hand.
-- PC: `build/pc/so1 <data dir> <save dir> [SO1_X=value ...]`. Vita: `ux0:data/so1/save/env.txt`, `KEY=VALUE` a line.
+- PC: `build/pc/so1 <data dir> <save dir> [SO1_X=value ...]`. Vita: `ux0:data/so1/env.txt`, `KEY=VALUE` a line.
 - No unit tests: run with scripted input (`SO1_INPUT`, `SO1_NOMOVIE=1`, `SO1_DUMP=n`) and read `log.txt` in the save dir.
 - Version: the file `VERSION` only (the Makefile passes it on). Changes a user notices go under "Unreleased" in
   `CHANGELOG.md`. Releasing: `builder/CLAUDE.md`.

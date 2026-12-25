@@ -124,7 +124,7 @@ data/uiart.bin: tools/make_ui_art.py $(wildcard art2x/ui_2x/*.png art2x/ui_2x/pi
 vita: build/vita/so1.vpk
 
 # profiling build for a real Vita: same game, plus a sampler that logs the hottest guest
-# functions to ux0:data/so1/save/log.txt every 10 s -> build/vitaprof/so1.vpk
+# functions to ux0:data/so1/log.txt every 10 s -> build/vitaprof/so1.vpk
 vitaprof:
 	$(MAKE) build/vitaprof/so1.vpk BV=vitaprof VFLAGS=-DSO1_PROF
 

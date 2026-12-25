@@ -39,7 +39,7 @@ To update, build with the new version of the app and install the new `so1.vpk` o
 
 ## Settings
 
-There is nothing you have to set. To change something, create the text file `ux0:data/so1/save/env.txt` with one setting per line, and
+There is nothing you have to set. To change something, create the text file `ux0:data/so1/env.txt` with one setting per line, and
 restart the game. To undo it, remove the line.
 
 | Setting | Effect |
@@ -51,7 +51,7 @@ The [build guide](docs/BUILDING.md#settings) lists the others, mostly for develo
 
 ## Logs
 
-The logs are in `ux0:data/so1/save/`.
+The logs are in `ux0:data/so1/`, next to the settings.
 
 - `log.txt`: version, technical messages and any errors. Each start begins a new one.
 - `log_prev.txt`: the log of the run before. After a crash, copy the logs before you start the game twice more.

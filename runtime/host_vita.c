@@ -1,5 +1,5 @@
-/* PS Vita host. Game files go in ux0:data/so1/ (BOOT.BIN, so1pack.bin, movie/);
-   the log and settings (env.txt) are in ux0:data/so1/save/; the saves are the system's own save data
+/* PS Vita host. Game files go in ux0:data/so1/ (BOOT.BIN, so1pack.bin, movie/), where the
+   log and settings (env.txt) are too; the saves are the system's own save data
    (savedata0:, that is ux0:user/00/savedata/SOFD00001), which goes when the game is deleted. */
 #include "runtime.h"
 #include <psp2/kernel/processmgr.h>
@@ -13,15 +13,16 @@
 #include <string.h>
 #include <stdlib.h>
 
+#define DIR "ux0:data/so1"
+
 int _newlib_heap_size_user = 128 * 1024 * 1024;
 
 static void set_clocks(void);
 void host_init(int argc, char **argv) {
     (void)argc; (void)argv;
-    sceIoMkdir("ux0:data/so1", 0777);
-    sceIoMkdir("ux0:data/so1/save", 0777);
-    /* debug settings: ux0:data/so1/save/env.txt holds KEY=VAL lines, as argv on PC */
-    SceUID fd = sceIoOpen("ux0:data/so1/save/env.txt", SCE_O_RDONLY, 0);
+    sceIoMkdir(DIR, 0777);
+    /* debug settings: ux0:data/so1/env.txt holds KEY=VAL lines, as argv on PC */
+    SceUID fd = sceIoOpen(DIR "/env.txt", SCE_O_RDONLY, 0);
     if (fd >= 0) {
         static char buf[4096];
         int n = sceIoRead(fd, buf, sizeof buf - 1);
@@ -88,16 +89,16 @@ void host_vblank_start(void) {
     if (t >= 0) sceKernelStartThread(t, 0, NULL);
 }
 
-const char *host_data_dir(void) { return "ux0:data/so1"; }
-const char *host_save_dir(void) { return "ux0:data/so1/save"; }
+const char *host_data_dir(void) { return DIR; }
+const char *host_save_dir(void) { return DIR; }
 
 uint64_t host_time_us(void) { return sceKernelGetProcessTimeWide(); }
 void host_sleep_us(uint64_t us) { sceKernelDelayThread((SceUInt)us); }
 
-/* test runs: ux0:data/so1/save/input.txt holds a scripted input string, as SO1_INPUT on PC */
+/* test runs: ux0:data/so1/input.txt holds a scripted input string, as SO1_INPUT on PC */
 static void load_input_script(void) {
     static char buf[4096];
-    SceUID fd = sceIoOpen("ux0:data/so1/save/input.txt", SCE_O_RDONLY, 0);
+    SceUID fd = sceIoOpen(DIR "/input.txt", SCE_O_RDONLY, 0);
     if (fd < 0) return;
     int n = sceIoRead(fd, buf, sizeof buf - 1);
     sceIoClose(fd);

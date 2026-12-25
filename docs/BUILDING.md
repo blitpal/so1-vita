@@ -175,7 +175,7 @@ On Linux and macOS, copy `YuGothB.ttc` and `YuGothM.ttc` from Windows and add th
 
 ## Settings
 
-On the Vita, put settings in `ux0:data/so1/save/env.txt`, one `KEY=VALUE` a line. On PC they go at the end of the command line.
+On the Vita, put settings in `ux0:data/so1/env.txt`, one `KEY=VALUE` a line. On PC they go at the end of the command line.
 
 | Setting | Effect |
 | --- | --- |
@@ -191,7 +191,7 @@ The game writes this text file every time it runs. Nothing has to be switched on
 
 | Where | File |
 | --- | --- |
-| Vita | `ux0:data/so1/save/log.txt` |
+| Vita | `ux0:data/so1/log.txt` |
 | Vita3K | the same path inside its `ux0` folder |
 | PC | `log.txt` in the save folder given on the command line; also printed in the terminal |
 
