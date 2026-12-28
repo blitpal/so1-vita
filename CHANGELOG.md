@@ -5,7 +5,9 @@ the numbers [Semantic Versioning](https://semver.org/); see [docs/BUILDING.md](d
 
 ## [Unreleased]
 
-The first version, 1.0.0.
+## [1.0.0] - 2026-12-28
+
+The first version.
 
 ### Added
 
@@ -21,4 +23,5 @@ The first version, 1.0.0.
 - Version number on the Vita and, with the commit, in the first line of `log.txt`.
 - The version on the LiveArea, with a link to the project page.
 
-[Unreleased]: https://github.com/blitpal/so1-vita/commits/main
+[Unreleased]: https://github.com/blitpal/so1-vita/compare/v1.0.0...main
+[1.0.0]: https://github.com/blitpal/so1-vita/releases/tag/v1.0.0
